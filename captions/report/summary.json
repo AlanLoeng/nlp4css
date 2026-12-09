@@ -1,0 +1,45 @@
+{
+ "range_aatman_programme_start_utc": [
+  "2023-01-01 00:00:00+00:00",
+  "2026-11-15 23:00:00+00:00"
+ ],
+ "range_hazem_programme_start_utc": [
+  "2023-12-03 00:00:00+00:00",
+  "2026-12-03 23:00:00+00:00"
+ ],
+ "programmes": {
+  "both": 25338,
+  "aatman_only": 7930,
+  "hazem_only": 430,
+  "neither (IA-listed only)": 12
+ },
+ "ia_listed": 33280,
+ "ia_listed_missing_in_aatman": 12,
+ "ia_listed_missing_in_hazem": 7942,
+ "neither_with_captions_on_ia": 1,
+ "wallclock_hours": {
+  "aatman": 32350,
+  "hazem": 25359
+ },
+ "slice_hours_sum_over_programmes": {
+  "aatman": 32941,
+  "hazem": 25821
+ },
+ "dup_slices": {
+  "aatman": 0,
+  "hazem": 0
+ },
+ "shared_programmes_row_equality": {
+  "identical_rows": 1522913,
+  "aatman_only_rows": 0,
+  "hazem_only_rows": 0
+ },
+ "days_under_15h_in_own_window": {
+  "aatman": 11,
+  "hazem": 11
+ },
+ "days_under_1h_in_own_window": {
+  "aatman": 1,
+  "hazem": 1
+ }
+}

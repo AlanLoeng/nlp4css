@@ -10,3 +10,4 @@ __pycache__/
 OCR/data/
 captions/data/
 OCR/logs/
+.review/
