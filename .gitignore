@@ -1,0 +1,12 @@
+# local environments & tooling
+.venv/
+.tools/
+.claude/
+__pycache__/
+*.pyc
+
+# raw / intermediate data: CNN frames, caption text, OCR dumps, manifests
+# (large and/or third-party content; lives on the shared Drive)
+OCR/data/
+captions/data/
+OCR/logs/
