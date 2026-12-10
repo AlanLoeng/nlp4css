@@ -14,7 +14,7 @@
 | Measurement | Preferred: human-calibrated codebooks → LLM-generated training labels → lightweight student classifiers → independent human evaluation → corpus-wide inference. Tasks that only require a limited sample may use a validated teacher LLM directly. |
 | Sampling | Keywords, collocations and recurring templates help discover informative examples; they are not substitutes for semantic labels. |
 | Research dimensions | Market coverage, commercial integration, topic coverage, predictive framing, source attribution. Commercial/editorial distinctions support the other modules. |
-| Scope | Modules are measured on CNN captions, CNN frames, other networks, or both modalities jointly (optional multimodal scope). Coverage, including the extent of OCR, follows from cost benchmarks and module choices. |
+| Scope | Each module measures one dimension on one channel's captions or frames; selecting both modalities of the same channel together allows an optional multimodal analysis. Coverage, including the extent of OCR, follows from cost benchmarks and module choices. |
 | Next decisions | Agree on the data interface, prototype classifiers, benchmark full-corpus costs, then choose modules and owners. |
 
 **Why this approach now?** The caption analysis found a roughly 24-fold increase in seed-hit rates around the announcement, substantial growth outside strict Kalshi hits, earlier sponsored content, transcription errors, and frequent repeated advertising. Counting brand mentions alone cannot establish changes in editorial coverage.
@@ -222,7 +222,7 @@ OCR-first processing covers textual information in frames, but not every visual 
 Frames can help identify advertising and other commercial content that captions do not mark. Two uses are distinguished:
 
 - **Assisted annotation and validation:** consulting a limited number of corresponding frames when labelling or validating caption-based measurements. This does not tie a captions module to a frames module.
-- **Joint multimodal measurement:** corpus-scale analysis that uses both modalities as input. This is a separate, optional multimodal scope in the module matrix (§6).
+- **Joint multimodal measurement:** corpus-scale analysis that uses both modalities as input. In the module matrix (§6) it is optional and corresponds to selecting the captions and frames modules of the same channel and dimension together.
 
 ## 5. Candidate Research Dimensions
 
@@ -258,9 +258,8 @@ The matrix below lists candidate modules. Each cell is one research dimension me
 | MSNBC frames (OCR-first) | TBD | TBD | TBD | TBD | TBD |
 | CNBC captions | TBD | TBD | TBD | TBD | TBD |
 | CNBC frames (OCR-first) | TBD | TBD | TBD | TBD | TBD |
-| *Multimodal: captions and frames as joint input (optional scope)* | *optional* | *optional* | *optional* | *optional* | *optional* |
 
-Cross-network and cross-modal comparisons (§7) combine two or more of these modules rather than forming separate cells. Multimodal modules, if pursued, are defined per channel like the others.
+**Multimodal (optional)** is not a separate row. It is a joint selection: the captions and frames modules of the same channel and dimension are selected together and analysed with both modalities as joint input (§4.8). Cross-network and cross-modal comparisons (§7) likewise combine existing cells rather than forming new ones.
 
 Each selected module is an end-to-end research contribution. Its owner is responsible for the research question and relevant literature, operational definitions, human annotation and calibration, measurement implementation and validation using the shared pipeline, corpus analysis, interpretation, and the corresponding report section.
 
