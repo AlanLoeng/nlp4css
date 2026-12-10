@@ -2,6 +2,14 @@
 
 *Discussion draft for the team. Research modules, technical choices, and responsibilities are to be agreed together.*
 
+## Key Questions for Discussion
+
+1. **Measurement routing** ([§4](#4-shared-measurement-methodology)): which dimensions use the two-stage route (screening → few-shot LLM/VLM) and which the three-stage route (LLM annotation → student classifier → full-corpus inference)? Should the student classifier step, which differs from the original no-training plan, be confirmed with Lea first?
+2. **Screening** ([§4.2](#42-sample-discovery--selection)): how are captions screened? How is the recall of the frame screen (full OCR combined with the VLM screen) validated?
+3. **Codebook boundaries** ([§4.1](#41-concept-operationalization), [§5](#5-candidate-research-dimensions)): do polls, sports betting, fantasy sports and generic odds count as prediction-market content? Is the proposed shared content-type definition (advertisement / network promo / editorial, plus a sponsorship flag) adopted?
+4. **Unified data interface** ([§3.3](#33-unified-data-interface)): adopt or revise the proposal, in particular the analysis units and the required sampling metadata.
+5. **Module selection and division of work** ([§6](#6-research-modules--workload-distribution)): which modules does each member take for 6 CP / 9 CP, and which dimensions include cross-network comparison?
+
 ## TL;DR — Project Overview
 
 **Goal:** Understand how CNN's news coverage changed around its partnership with Kalshi, distinguishing commercial exposure from editorial reporting and broader prediction-market trends. Fox News, MSNBC and CNBC are candidate comparison datasets. The study is descriptive, not causal.
@@ -11,15 +19,15 @@
 | Shared plan | Proposed approach |
 | --- | --- |
 | Data | CNN captions and OCR-derived on-screen text; Fox News, MSNBC and CNBC as candidate datasets. A unified data interface retains the original observations. |
-| Measurement | Preferred: human-calibrated codebooks → LLM-generated training labels → lightweight student classifiers → independent human evaluation → corpus-wide inference. Tasks that only require a limited sample may use a validated teacher LLM directly. |
+| Measurement | Proposed: route chosen by the rarity of the target. Questions about how prediction markets are covered when they appear: high-recall screening → few-shot LLM classification (two-stage). Corpus-wide questions: human-calibrated codebooks → LLM-generated training labels → lightweight student classifiers → corpus-wide inference (three-stage). Both are validated against independent human labels. |
 | Sampling | Keywords, collocations and recurring templates help discover informative examples; they are not substitutes for semantic labels. |
 | Research dimensions | Market coverage, commercial integration, topic coverage, predictive framing, source attribution. Commercial/editorial distinctions support the other modules. |
-| Scope | Each module measures one dimension on one channel's captions or frames; selecting both modalities of the same channel together allows an optional multimodal analysis. Coverage, including the extent of OCR, follows from cost benchmarks and module choices. |
-| Next decisions | Agree on the data interface, prototype classifiers, benchmark full-corpus costs, then choose modules and owners. |
+| Scope | Each module measures one dimension on one channel's captions or frames; selecting both modalities of the same channel together allows an optional multimodal analysis. OCR covers all frames; dataset coverage otherwise follows from module choices. |
+| Next decisions | Agree on the data interface and the measurement routing, set up and validate screening, prototype classifiers, benchmark full-corpus costs, then choose modules and owners. |
 
 **Why this approach now?** The caption analysis found a roughly 24-fold increase in seed-hit rates around the announcement, substantial growth outside strict Kalshi hits, earlier sponsored content, transcription errors, and frequent repeated advertising. Counting brand mentions alone cannot establish changes in editorial coverage.
 
-**Reading guide:** [Preliminary findings](#11-preliminary-findings) explain the empirical motivation; [shared methodology](#4-shared-measurement-methodology) describes the preferred technical route; [module matrix](#6-research-modules--workload-distribution) and [next steps](#8-next-steps) are the main items for team discussion.
+**Reading guide:** [Preliminary findings](#11-preliminary-findings) explain the empirical motivation; [shared methodology](#4-shared-measurement-methodology) describes the proposed measurement routes; [module matrix](#6-research-modules--workload-distribution) and [next steps](#8-next-steps) are the main items for team discussion.
 
 ## 1. Research Objective
 
@@ -34,7 +42,7 @@ The exploratory caption analysis and earlier OCR pilot provide the empirical bas
 | Preliminary finding | Implication for the research design |
 | --- | --- |
 | Any-seed hit rates increased from 10.2 to 249.3 minutes per 1,000 captioned hours (December 2024–November 2025 vs. December 2025–November 2026). Non-Kalshi seed-only rates also increased substantially. | Study broader industry trends alongside Kalshi; the increase does not identify a partnership effect or necessarily represent editorial coverage. |
-| Kalshi ad evidence appears in September 2025, and a sponsored CNN News Central segment is detected on 17 November, before the 2 December announcement. | Retain the announcement as a shared reference, but allow dimension-specific temporal windows. |
+| Kalshi ad evidence appears in September 2025, and a sponsored CNN News Central segment is detected on 17 November, before the 2 December announcement. | Use the announcement as the common before/after reference, and read earlier onsets from monthly trajectories. |
 | Adding context-supported transcription variants changes the estimated Kalshi post/pre ratio from 24.5× to 9.4×. | Distinguish exact matches, rule-supported variants and uncertain cases; validate semantic measurements rather than treating spelling as ground truth. |
 | Recurring templates account for 59% of Kalshi, 51% of concept-seed and 17% of Polymarket contexts. The Robinhood check found that 292 of 299 Robinhood minutes with a same-minute prediction-market context contain one recurring ad. | Prioritize the commercial/editorial distinction; use recurring text to improve sampling efficiency without removing actual repeated exposure. |
 | Collocates include industry terms, scripted text and episodic news topics; generic terms dominate expanded hits outside seed contexts. Temporal stability and templated share help explore these differences, but are not validated semantic labels. | Use corpus statistics for candidate discovery and codebook development, not as a substitute for semantic classification. |
@@ -96,7 +104,7 @@ We propose an **OCR-first approach** to the textual information in video frames:
 
 Repeated on-screen text can be classified once when its relevant context is equivalent, while preserving all occurrences and their timing for frequency and exposure-related analyses. The original frames remain available for visual research.
 
-OCR coverage is not restricted in advance. Full-corpus processing costs are estimated from the OCR pilot and subsequent benchmarks before deciding whether sampling is needed. Restricting OCR to windows with caption hits is not the default: frames are an independent information channel and may contain content the captions do not.
+OCR is applied to all frames; comparisons over time use the common sampling grid (§3.1). Frames are an independent information channel and may contain content the captions do not, so OCR is not restricted to windows with caption hits. Benchmarks are used to plan the computation, not to decide on sampling.
 
 Both modalities can then use the same text measurement pipeline, although differences in language, context, and information availability mean that classifier performance must be validated for each modality. On-screen text and spoken captions are complementary measurements, not interchangeable observations.
 
@@ -137,22 +145,41 @@ Both modalities can then use the same text measurement pipeline, although differ
 
 ## 4. Shared Measurement Methodology
 
-The preferred approach for large-scale semantic measurement is **small-scale human calibration → medium-scale LLM annotation → trained student classifier → full-corpus inference**. Humans define what should be measured, a capable LLM expands the supervision, and a lightweight task-specific classifier makes repeated measurement over millions of observations practical.
+We propose to choose the measurement route by the **rarity of the target**. Both routes share the codebook, human calibration and an independent human gold test set (§4.1–4.3).
+
+- **Two-stage route, for rare targets.** When the research question concerns how prediction markets are covered *where they appear*, the target is a small fraction of the corpus: **high-recall screening → few-shot LLM/VLM classification of the screened candidates**. No student classifier is trained. The screening stage defines what the second stage can see, so its recall must be measured (§4.2, §4.6).
+- **Three-stage route, for corpus-wide measurement.** When the question concerns the coverage as a whole, such as topics, framing or sources across all programmes, no screening step can narrow the corpus: **LLM annotation of a calibrated sample → trained student classifier → full-corpus inference**. Humans define what should be measured, a capable LLM expands the supervision, and a lightweight task-specific classifier makes repeated measurement over millions of observations practical.
+
+The routing is a proposal for team discussion; how the screening stage is built remains open (§9).
 
 ```mermaid
 flowchart TD
     A[Social science concept and research question] --> B[Codebook and analysis unit]
     B --> C[Sample discovery and selection]
     C --> D[Small-scale human calibration]
+    D --> G[Independent human gold test set]
+    D --> S1[High-recall screening]
+    S1 --> S2[Few-shot LLM/VLM classification of candidates]
     D --> E[Medium-scale LLM annotation]
     E --> F[Student classifier training]
-    D --> G[Independent human gold test set]
-    E --> H[Evaluation and computational benchmarking]
-    F --> H
+    F --> H[Evaluation and computational benchmarking]
+    S2 --> H
+    S1 -.->|screening recall| H
     G --> H
-    E -.->|limited-sample tasks, validated teacher used directly| H
-    H --> I[Full-corpus annotation]
+    H -->|three-stage| I[Full-corpus inference]
+    H -->|two-stage| T[Classification of screened candidates]
     I --> J[Structured research variables]
+    T --> J
+    subgraph R2["Two-stage route: rare targets"]
+        S1
+        S2
+        T
+    end
+    subgraph R3["Three-stage route: corpus-wide measurement"]
+        E
+        F
+        I
+    end
 ```
 
 The gold test set is kept separate from calibration and training. The process is iterative during development, but final measurements should use a documented, fixed specification.
@@ -169,27 +196,29 @@ Include hard negatives, random samples outside the retrieved candidates, and exa
 
 Use **template-aware sampling** to reduce redundant annotation of recurring advertisements, sponsor lines and repeated news packages, while preserving diverse contexts and rare classes. Near-duplicate clusters can guide calibration, LLM annotation and train/test grouping. Propagate labels only where the relevant content and context are equivalent; a shared bumper does not guarantee equivalent editorial content. Retain all actual occurrences for exposure and frequency estimates.
 
+**Screening in the two-stage route** has a different role from sample discovery: it decides which units the classifier sees at all, so units it misses cannot be recovered later. It must favour recall over precision. For frames, the proposed screen is the union of a full-corpus OCR-based screen and the VLM screen (§8), which capture complementary evidence: exact on-screen wording on one side, logos and charts without legible text on the other. How captions are screened remains open. Its miss rate must be estimated from stratified random samples of the units it rejects; because positives are rare, these samples should over-sample plausible strata and record their inclusion probabilities (§3.3). The OCR pilot's rule-confirmed Kalshi frames provide a first reference for the frame screen.
+
 The completed caption analysis and earlier OCR pilot provide an empirical starting point for sample discovery. Straightforward observable properties, such as literal brand-name occurrences, can also be measured directly using validated rules.
 
 ### 4.3 Small-scale Human Calibration
 
-Develop an initial codebook from relevant literature and actual corpus examples. Team members independently annotate a small overlapping sample, discuss disagreements, and refine ambiguous definitions. Use pilot LLM annotations and human review to identify where the codebook or annotation prompt needs improvement.
+Develop an initial codebook from relevant literature and actual corpus examples. Each module owner annotates the calibration and gold sets of their own module, so that modules stay separable for workload distribution; members of modules sharing a dimension may share the codebook, not the annotation work. Use pilot LLM annotations and human review to identify where the codebook or annotation prompt needs improvement. With a single annotator per module, inter-annotator agreement is not available and should be reported as a limitation.
 
 Once the standard is sufficiently clear, freeze the codebook for the experiment. Establish an independent human-annotated gold test set that is not used to refine the prompt, choose training examples, tune the classifier, or select its decision thresholds. The human effort is concentrated on defining and validating the measurement, rather than exhaustively labelling the corpus.
 
 ### 4.4 Medium-scale LLM Annotation
 
-Use a capable LLM or VLM as a **teacher** to annotate a substantially larger sample according to the calibrated codebook. Models such as Qwen4-35B-A3B are candidates for this role and for a few-shot baseline. Members use the compute resources available to them; the project does not prescribe a single model, API provider or hardware.
+Use a capable LLM or VLM as a **teacher** to annotate a substantially larger sample according to the calibrated codebook. Models such as Qwen4-35B-A3B are candidates for this role. In the three-stage route the teacher's labels train the student, and a few-shot LLM/VLM serves as a baseline; in the two-stage route the few-shot LLM/VLM, applying the same codebook, is itself the second-stage classifier. Members use the compute resources available to them; the project does not prescribe a single model, API provider or hardware.
 
 Annotation volume should depend on class prevalence, task difficulty, teacher quality, and the student's learning curve. Retain the annotation configuration and provenance, and use validated structured outputs rather than silently treating invalid responses as negative labels.
 
-### 4.5 Student Classifier Training — Preferred Approach
+### 4.5 Student Classifier Training (Three-stage Route)
 
 Train lightweight, task-specific classifiers using the LLM-labelled data and, where appropriate, human calibration examples. An encoder-only transformer with a classification head is a natural starting point for text tasks; the exact model and training strategy remain open to empirical comparison.
 
 The student classifier learns the task-specific decisions represented in the supervision, rather than generating free-form answers for every observation. This makes it possible to run fixed-label classification efficiently and repeatedly without invoking a large generative model for every sample.
 
-This is our preferred route because it offers:
+For corpus-wide measurement, this route offers:
 
 - **Efficiency:** lower per-sample inference cost and no need for free-form generation or response parsing.
 - **Scalability:** practical measurement across millions of observations and multiple research dimensions.
@@ -197,7 +226,7 @@ This is our preferred route because it offers:
 - **Reusability:** the ability to process new data and combine results without repeating expensive teacher inference.
 - **Accessibility:** potentially less dependence on large GPUs and cluster availability.
 
-Keyword-discovered candidate sets are not the measurement target, so measurement should cover the relevant corpus where feasible rather than being limited to keyword candidates. Tasks that genuinely only require a limited sample can use a validated teacher LLM directly. There is no fixed data-size threshold: the choice depends on the measurement target, quality, computational cost and reuse value.
+Keyword-discovered candidate sets are not the measurement target. A module whose question is corpus-wide uses this route rather than restricting measurement to keyword candidates; a module whose question is conditional on prediction-market presence uses the two-stage route. Where the choice is unclear, it depends on the measurement target, quality, computational cost and reuse value, not on a fixed data-size threshold.
 
 Different dimensions can use separate classifiers, while sharing training, evaluation, and inference utilities. We do not need to enforce a single model architecture or develop a complex framework. Simple rules or existing models remain appropriate when they already provide a sufficiently reliable measurement.
 
@@ -207,11 +236,11 @@ Evaluate both the teacher and student against independent human annotations. Rep
 
 For rare phenomena, a high aggregate accuracy is not sufficient: even a small false-positive rate may overwhelm the true signal. Validation should cover cases outside the keyword-retrieved pool. Use representative or appropriately weighted validation samples when estimating corpus-level prevalence; enriched training samples alone cannot establish unbiased prevalence estimates.
 
-Benchmark the student and few-shot LLM/VLM baseline on representative samples, including actual input lengths, preprocessing, output generation where relevant, and I/O. Compare measurement quality, throughput, and estimated full-corpus GPU-hours. The preferred student approach should be confirmed empirically rather than assumed to outperform direct inference.
+Benchmark the student and few-shot LLM/VLM baseline on representative samples, including actual input lengths, preprocessing, output generation where relevant, and I/O. Compare measurement quality, throughput, and estimated full-corpus GPU-hours. For the three-stage route, the student approach should be confirmed empirically rather than assumed to outperform direct inference. For the two-stage route, report the screening stage's estimated recall alongside the classifier's precision and recall.
 
-### 4.7 Large-scale Corpus Annotation
+### 4.7 Production Inference and Outputs
 
-Run validated classifiers over the selected target corpus and save structured predictions linked to the unified data interface. Preserve the relevant model, codebook, and dataset versions. Outputs should support subsequent aggregation and joins across research dimensions without repeating inference.
+Run the validated measurement, either the student classifier over the target corpus (three-stage) or the screening and few-shot classification over the screened candidates (two-stage), and save structured predictions linked to the unified data interface. Preserve the relevant model, codebook, and dataset versions. Outputs should support subsequent aggregation and joins across research dimensions without repeating inference.
 
 A classifier may be reused on another dataset or modality after its suitability has been validated there. Full-corpus frequency estimates should use appropriate coverage denominators and retain known measurement limitations.
 
@@ -236,7 +265,13 @@ The following dimensions define a candidate research space, not a commitment to 
 | **Predictive Framing** | Framing theory; horse-race framing | Observable emphasis on future outcomes, quantitative uncertainty, winners and losers, and substantive policy or event consequences. | Has news coverage become more prediction-oriented? Does this differ by topic or by the information source being cited? |
 | **Source Attribution** | News sourcing / epistemic authority | Sources explicitly cited or used as evidence, such as prediction markets, polls, experts, and official information; potentially multiple sources per segment. | Are prediction markets becoming a more common source of information? Are they used alongside or instead of traditional sources? |
 
-**Commercial Integration is a priority shared measurement.** Its content-type and sponsorship/disclosure variables help distinguish commercial exposure from editorial reporting in Market Coverage, Topic Coverage, Predictive Framing and Source Attribution. Sponsorship and editorial content may coexist; recurring templates are not equivalent to ads. Agree on these shared definitions early so other modules can reuse the resulting variables rather than develop incompatible filters.
+**Commercial Integration is a priority shared measurement.** Its content-type and sponsorship/disclosure variables help distinguish commercial exposure from editorial reporting in Market Coverage, Topic Coverage, Predictive Framing and Source Attribution. Agree on these shared definitions early so other modules can reuse the resulting variables rather than develop incompatible filters.
+
+Proposed minimal shared definition:
+
+- **Content type**, one of: *advertisement* (paid content of an external brand, in the brand's own voice, e.g. calls to action such as "trade on anything" or disclaimers such as "terms apply"); *network promo* (the network promoting its own programmes or partners); *editorial* (the network's own programme content).
+- **Sponsorship / partner-data flag**, which can co-occur with any content type: sponsored segments ("the odds, brought to you by Kalshi"), partnership disclosures, and partner data shown in coverage ("SOURCE: KALSHI").
+- **Recurrence is the main evidence, not the definition.** Advertisements recur, and near-duplicate clustering (§4.2) finds them cheaply: each recurring cluster is judged once, brand voice or network voice, and the judgement applies to its members where content and context are equivalent. Recurring text is not always advertising: sponsor bumpers, disclosure lines, recurring news graphics such as "THE ODDS · KALSHI PREDICTION TRACKER", promos and re-aired packages recur too. Advertising does not always recur detectably: transcription variants, short campaigns, the missing commercial-break captions (§3.1) and the 30-second frame grid break clusters. Units outside clusters are judged individually.
 
 Each dimension should develop its own literature-grounded operational definitions and codebook. For example, predictive framing need not use a general-purpose media frame taxonomy; it can focus on the specific framing properties relevant to this project. Quantitative language by itself does not establish that a prediction market is the source.
 
@@ -278,7 +313,7 @@ Compatible outputs make it possible to combine variables from independently deve
 - **Captions × Frames:** how does spoken coverage differ from on-screen presentation?
 - **CNN × other networks:** which changes are specific to CNN, and which are shared across networks?
 
-Temporal comparison is shared across modules, not a separate classification task. Use 2 December 2025 as the common announcement reference, not as an assumed onset of commercial exposure or an exogenous intervention. Depending on the research dimension, examine earlier advertising and sponsored content, monthly trajectories, and sensitivity to alternative comparison windows. Distinguish advertising, sponsorship, editorial coverage and broader industry changes. Comparisons should account for corpus coverage, programme composition, measurement error, sparse pre-period observations, and relevant temporal patterns. Cross-modal analyses should use aligned observations and appropriate modality-specific denominators rather than counting the same broadcast twice. Cross-network comparisons should use each channel's own coverage denominators.
+Temporal comparison is shared across modules, not a separate classification task. Use 2 December 2025, the announcement date, as the common before/after reference for all modules, not as an assumed onset of commercial exposure or an exogenous intervention. Earlier advertising and sponsored content, and the actual timing of changes, are read from monthly trajectories. Distinguish advertising, sponsorship, editorial coverage and broader industry changes. Comparisons should account for corpus coverage, programme composition, measurement error, sparse pre-period observations, and relevant temporal patterns. Cross-modal analyses should use aligned observations and appropriate modality-specific denominators rather than counting the same broadcast twice. Cross-network comparisons should use each channel's own coverage denominators.
 
 ## 8. Next Steps
 
@@ -286,8 +321,9 @@ Temporal comparison is shared across modules, not a separate classification task
 | --- | --- |
 | Review completed caption exploration and available frame analyses | Use the empirical findings to refine measurement priorities and identify informative samples; complete any remaining frame exploration as needed. |
 | Unified data interface | Review the proposal in §3.3; adopt or revise it before building shared tables. |
-| Classifier implementation exploration | Identify and prototype practical student classifier and teacher annotation approaches. |
-| Inference benchmarking and cost estimation | Measure actual OCR, LLM/VLM, and student classifier throughput on representative samples; estimate full-corpus costs and compute requirements, which inform whether OCR needs sampling. |
+| Screening | Combine full-corpus OCR screening with the preliminary VLM frame screen (Aatman; Qwen3.6-35B-A3B, about 4.1 million CNN frames); compare both against the OCR pilot's rule-confirmed Kalshi frames and estimate the combined screen's recall; design caption screening. |
+| Classifier implementation exploration | Identify and prototype practical few-shot classification, student classifier and teacher annotation approaches. |
+| Inference benchmarking and cost estimation | Measure actual OCR, LLM/VLM, and student classifier throughput on representative samples; estimate full-corpus costs and compute requirements. |
 | Research module selection | Agree on the research dimensions, datasets (including other networks and the multimodal scope), owners, and workload distribution. |
 
 The implementation exploration and computational benchmarking can be distributed as separate next-stage tasks. Their results will inform the final technical choices before large-scale annotation or inference begins.
@@ -295,9 +331,10 @@ The implementation exploration and computational benchmarking can be distributed
 ## 9. Open Decisions
 
 - Finalize the unified data interface and common analysis units.
-- Select practical teacher and student implementations based on quality and measured cost, and decide per task between a student classifier and direct teacher annotation.
-- Decide OCR coverage, and whether sampling is needed, after the cost benchmarks.
+- Agree on routing by target rarity (§4): two-stage for questions conditional on prediction-market presence, three-stage for corpus-wide questions.
+- Design caption screening, and validate the recall of the combined frame screen.
+- Select practical teacher, few-shot and student implementations based on quality and measured cost.
 - Decide whether optional visual analyses and the multimodal scope are worthwhile.
 - Select research modules, including which dimensions use cross-network comparison, and agree on responsibilities appropriate to each member's course workload, including shared commercial/editorial measurement and any cross-module dependencies.
-- Revise the original proposal and methodology with the team and Lea. In particular, the proposed student classifier training differs from the original no-training/fine-tuning plan.
+- Revise the original proposal and methodology with the team and Lea. In particular, the student classifier training proposed for corpus-wide measurement differs from the original no-training/fine-tuning plan.
 
