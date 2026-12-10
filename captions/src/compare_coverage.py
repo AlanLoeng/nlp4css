@@ -48,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cues", default="captions/data/cues")
     ap.add_argument("--meta", default="captions/data/raw/aatman/metadata/cnn")
-    ap.add_argument("--out", default="captions/report")
+    ap.add_argument("--out", default="captions/report/coverage")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 

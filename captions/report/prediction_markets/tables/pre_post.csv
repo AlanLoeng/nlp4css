@@ -1,0 +1,14 @@
+measure,rate_2023_01_to_2025_11,rate_pre12,rate_post12,post12_over_pre12,minutes_pre12,minutes_post12
+kalshi,1.994,5.637,138.273,24.53,48,1194
+polymarket,0.997,1.527,29.415,19.27,13,254
+predictit,0.208,0.0,0.0,,0,0
+iowa_electronic_markets,0.0,0.0,0.116,,0,1
+forecastex,0.0,0.0,0.0,,0,0
+prediction_market,1.952,4.58,165.141,36.05,39,1426
+strict_kalshi,1.994,5.637,138.273,24.53,48,1194
+non_kalshi_pm,2.492,4.58,111.059,24.25,39,959
+any_pm,4.486,10.218,249.332,24.4,87,2153
+brand_any,3.198,7.164,154.023,21.5,61,1330
+concept_only,1.288,3.054,95.309,31.21,26,823
+kalshi_exact_plus_slot,5.691,16.09,151.823,9.44,137,1311
+kalshi_exact_plus_K4,1.994,5.637,143.716,25.49,48,1241

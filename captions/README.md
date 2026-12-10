@@ -23,6 +23,10 @@ everything under `captions/` and `metadata/`, plus hazem's `captions.jsonl`.
 
 ## Results
 
-- [`report/`](report/): CNN coverage comparison of the two datasets. In short, they are the same source and are
+- [`report/coverage/`](report/coverage/): CNN coverage comparison of the two datasets. In short, they are the same source and are
   identical where they overlap. They differ in time window. There are shared IA outages, and ad-minute captions are
   missing from 2023-09-26 to 2024-02-12.
+- [`report/prediction_markets/`](report/prediction_markets/): seed matching (Kalshi, Polymarket, PredictIt, Iowa
+  Electronic Markets, ForecastEx, "prediction market"), bottom-up collocation discovery, and a descriptive comparison
+  before / after the 2025-12-02 CNN–Kalshi partnership. Code in [`src/pm/`](src/pm/); the corpus is built by
+  [`src/build_corpus.py`](src/build_corpus.py).

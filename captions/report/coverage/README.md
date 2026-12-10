@@ -1,7 +1,7 @@
 # CNN caption coverage: aatman vs hazem
 
-*Generated 2026-12-09. CNN (CNNW) only. Code: [`../src/build_cues.py`](../src/build_cues.py),
-[`../src/compare_coverage.py`](../src/compare_coverage.py). Reviewed by a second model (Gemini) for code
+*Generated 2026-12-09. CNN (CNNW) only. Code: [`build_cues.py`](../../src/build_cues.py),
+[`compare_coverage.py`](../../src/compare_coverage.py). Reviewed by a second model (Gemini) for code
 correctness and overclaims.*
 
 Sources:

@@ -1,0 +1,31 @@
+seed,tier,rule,form,mentions
+forecastex,candidate,fuzzy:unconfirmed,forecastle,1
+kalshi,candidate,fuzzy:unconfirmed,kalsi,3
+kalshi,candidate,fuzzy:unconfirmed,kashi,3
+kalshi,candidate,fuzzy:unconfirmed,kalslshi,2
+kalshi,variant_confirmed,slot:S2_heard_of_yes,kelce,118
+kalshi,variant_confirmed,slot:S3_trade_on_anything,corsi,78
+kalshi,variant_confirmed,slot:S3_trade_on_anything,corky,5
+kalshi,variant_confirmed,slot:S1_with_you_can_trade,calcium,4
+kalshi,variant_confirmed,fuzzy:C1_same_seed,kakalshi,3
+kalshi,variant_confirmed,slot:S3_trade_on_anything,callshe,3
+kalshi,variant_confirmed,fuzzy:C1_same_seed,kalslshi,1
+kalshi,variant_confirmed,fuzzy:C1_same_seed,kashi,1
+kalshi,variant_confirmed,slot:S3_trade_on_anything,kalsi,1
+kalshi,variant_confirmed,slot:S3_trade_on_anything,kelsey,1
+kalshi,variant_confirmed,slot:S3_trade_on_anything,kouchi,1
+prediction_market,candidate,ambiguous:unconfirmed,predictions markets,5
+prediction_market,candidate,fuzzy:unconfirmed,predictction marketet,1
+prediction_market,variant_confirmed,ambiguous:C1_same_seed,predictions market,2
+prediction_market,variant_confirmed,ambiguous:C1_same_seed,predictions markets,2
+prediction_market,variant_confirmed,fuzzy:C1_same_seed,predictction marketet,1
+prediction_market,variant_confirmed,fuzzy:C1_same_seed,prediction mamarket,1
+prediction_market,variant_confirmed,fuzzy:C2_other_seed,prediction marke,1
+predictit,candidate,ambiguous:unconfirmed,predict it,104
+predictit,candidate,fuzzy:unconfirmed,predicict,2
+predictit,candidate,fuzzy:unconfirmed,predictct,1
+predictit,candidate,fuzzy:unconfirmed,predicti,1
+predictit,candidate,fuzzy:unconfirmed,predictin,1
+predictit,candidate,fuzzy:unconfirmed,predictitive,1
+predictit,variant_confirmed,ambiguous:C2_other_seed,predict it,3
+predictit,variant_confirmed,ambiguous:C1_same_seed,predict it,1
