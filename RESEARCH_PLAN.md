@@ -286,13 +286,13 @@ The matrix below lists candidate modules. Each cell is one research dimension me
 | Dataset (channel × modality) | Prediction Market Coverage | Commercial Integration | Topic Coverage | Predictive Framing | Source Attribution |
 | --- | --- | --- | --- | --- | --- |
 | CNN captions | TBD | TBD | TBD | TBD | TBD |
-| CNN frames (OCR-first) | TBD | TBD | TBD | TBD | TBD |
+| CNN frames | TBD | TBD | TBD | TBD | TBD |
 | Fox News captions | TBD | TBD | TBD | TBD | TBD |
-| Fox News frames (OCR-first) | TBD | TBD | TBD | TBD | TBD |
+| Fox News frames | TBD | TBD | TBD | TBD | TBD |
 | MSNBC captions | TBD | TBD | TBD | TBD | TBD |
-| MSNBC frames (OCR-first) | TBD | TBD | TBD | TBD | TBD |
+| MSNBC frames | TBD | TBD | TBD | TBD | TBD |
 | CNBC captions | TBD | TBD | TBD | TBD | TBD |
-| CNBC frames (OCR-first) | TBD | TBD | TBD | TBD | TBD |
+| CNBC frames | TBD | TBD | TBD | TBD | TBD |
 
 **Multimodal (optional)** is not a separate row. It is a joint selection: the captions and frames modules of the same channel and dimension are selected together and analysed with both modalities as joint input (§4.8). Cross-network and cross-modal comparisons (§7) likewise combine existing cells rather than forming new ones.
 

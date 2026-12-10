@@ -26,7 +26,7 @@ The two caption datasets are identical where they overlap. Their union is the CN
 
 **Research dimension × dataset = research module.** The candidate dimensions are prediction-market coverage,
 commercial integration, topic coverage, predictive framing and source attribution. Datasets are channel × modality
-(captions, or OCR-derived on-screen text from frames); selecting a channel's captions and frames together allows an
+(captions or frames); selecting a channel's captions and frames together allows an
 optional multimodal analysis. All
 modules would share one data interface and one measurement methodology under the proposed plan. Details and the candidate module matrix are in the
 [research plan](RESEARCH_PLAN.md#2-research-architecture).
