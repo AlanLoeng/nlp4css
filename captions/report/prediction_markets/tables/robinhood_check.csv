@@ -2,5 +2,5 @@ year,robinhood_minutes,pm_context,ad_line,pm_context_not_ad,share_without_pm_con
 2023,8,0,0,0,1.0
 2024,629,0,0,0,1.0
 2025,1288,2,0,2,0.998
-2026,858,297,292,6,0.654
-total,2783,299,292,8,0.893
+2026,864,298,292,7,0.655
+total,2789,300,292,9,0.892

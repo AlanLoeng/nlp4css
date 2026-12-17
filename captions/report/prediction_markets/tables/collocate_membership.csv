@@ -1,409 +1,458 @@
 ngram,kalshi,polymarket,prediction_market,n_seeds
-trump jr,True,True,True,3
-marshall,True,True,True,3
-cohen,True,True,True,3
-markets,True,True,True,3
-sports,True,True,True,3
-cover major,True,True,True,3
-partnership,True,True,True,3
-cover major events,True,True,True,3
-placed,True,True,True,3
-market,True,True,True,3
-cnn's marshall cohen,True,True,True,3
-bet,True,True,True,3
-bets,True,True,True,3
+wager,True,True,True,3
+volume,True,True,True,3
+gambling,True,True,True,3
+users,True,True,True,3
 donald trump jr,True,True,True,3
+dollars in trades,True,True,True,3
+data to cover,True,True,True,3
+insider trading,True,True,True,3
+insider,True,True,True,3
+industry,True,True,True,3
+ken,True,True,True,3
+literally billions,True,True,True,3
+lawsuit,True,True,True,3
+data,True,True,True,3
+culture,True,True,True,3
+marshall,True,True,True,3
+markets,True,True,True,3
+market,True,True,True,3
+major events,True,True,True,3
+traders,True,True,True,3
+trader,True,True,True,3
+trade,True,True,True,3
+bets,True,True,True,3
+bet,True,True,True,3
+allegedly,True,True,True,3
+loophole,True,True,True,3
+cover major events,True,True,True,3
+midterms,True,True,True,3
+cover major,True,True,True,3
+marshall cohen,True,True,True,3
+online,True,True,True,3
+odds,True,True,True,3
+partnership,True,True,True,3
+commodities,True,True,True,3
+cohen,True,True,True,3
+outcome,True,True,True,3
 betting markets,True,True,True,3
-prediction sites,True,True,True,3
+betting,True,True,True,3
+trump jr,True,True,True,3
+trading volume,True,True,True,3
+trading,True,True,True,3
+trades,True,True,True,3
+cnn's marshall cohen,True,True,True,3
+cnn's marshall,True,True,True,3
+prediction markets,True,True,True,3
 prediction,True,True,True,3
 predicting,True,True,True,3
 popularity,True,True,True,3
 popular,True,True,True,3
-sites,True,True,True,3
-predictive,True,True,True,3
-dollars in trades,True,True,True,3
-trade,True,True,True,3
-major events,True,True,True,3
 platforms,True,True,True,3
 platform,True,True,True,3
-betting,True,True,True,3
+placed,True,True,True,3
 casino,True,True,True,3
-wager,True,True,True,3
-volume,True,True,True,3
-cnn's marshall,True,True,True,3
-outcome,True,True,True,3
-allegedly,True,True,True,3
-midterms,True,True,True,3
-data,True,True,True,3
-data to cover,True,True,True,3
-literally billions,True,True,True,3
-marshall cohen,True,True,True,3
-users,True,True,True,3
-online,True,True,True,3
-trading volume,True,True,True,3
-odds,True,True,True,3
-insider,True,True,True,3
-insider trading,True,True,True,3
-investor,True,True,True,3
+sites,True,True,True,3
+predictive,True,True,True,3
+prediction sites,True,True,True,3
 chance,True,True,True,3
-cnn,True,True,True,3
-gambling,True,True,True,3
-events,True,True,True,3
 regulators,True,True,True,3
-industry,True,True,True,3
-trader,True,True,True,3
-traders,True,True,True,3
-trades,True,True,True,3
-trading,True,True,True,3
+regulations,True,True,True,3
 regulated,True,True,True,3
-coverage starts,True,False,True,2
-cpi,True,False,True,2
-culture,True,False,True,2
-ken,True,False,True,2
-ken paxton,True,False,True,2
-largest,True,False,True,2
-laws,False,True,True,2
-leave,True,False,True,2
-lets,True,False,True,2
-lets you trade,True,False,True,2
-lidocaine,True,False,True,2
-live the largest,True,False,True,2
-midterm,True,False,True,2
-cnn senior reporter,True,False,True,2
-month ago,True,False,True,2
-morning,True,False,True,2
-mouths,True,False,True,2
-new users,True,False,True,2
-new york's,True,False,True,2
-news,True,False,True,2
-news this morning,True,False,True,2
-nicolas,False,True,True,2
-nicolas maduro,False,True,True,2
-nominee,True,False,True,2
-note,True,False,True,2
-live coverage starts,True,False,True,2
-cohen thank,True,False,True,2
-commodities,True,False,True,2
-look here chance,True,False,True,2
-contracts,False,True,True,2
-loophole,True,False,True,2
-lot,True,False,True,2
-lot of breaking,True,False,True,2
-lot of news,True,False,True,2
-maduro,False,True,True,2
-major,True,False,True,2
-make money,True,False,True,2
-marshall cohen thank,True,False,True,2
-note that cnn,True,False,True,2
-enten,True,False,True,2
-employees are prohibited,True,False,True,2
-employees,True,False,True,2
-win,True,False,True,2
-world's largest,True,False,True,2
-world's,True,False,True,2
-addiction,True,False,True,2
-kelce,True,False,True,2
-according,True,False,True,2
-disclosure cnn,True,False,True,2
-democrats win,True,False,True,2
-hands,True,True,False,2
-gum,True,False,True,2
-grill,True,False,True,2
-gracious,True,False,True,2
-gop,True,False,True,2
-ace,True,False,True,2
-world events,False,True,True,2
-vitamin today,True,False,True,2
-vitamin and supplement,True,False,True,2
-vitamin,True,False,True,2
-venezuelan,False,True,True,2
-van,False,True,True,2
-uses its data,True,False,True,2
-enten thank,True,False,True,2
-use their data,True,False,True,2
-app,True,False,True,2
-analysis,False,True,True,2
-favored,True,False,True,2
-editorial,True,False,True,2
-excuse me sir,True,False,True,2
-events but editorial,True,False,True,2
-events but cnn,True,False,True,2
-uses,True,False,True,2
-harriet thank,True,False,True,2
-harriet and thank,True,False,True,2
-harriet,True,False,True,2
-harold,True,False,True,2
-dems,True,False,True,2
-cover,True,False,True,2
-cnn editorial employees,True,False,True,2
-goodness gracious,True,False,True,2
-johnny,True,False,True,2
-job nature,True,False,True,2
-iron,True,False,True,2
-inside information,True,False,True,2
-december,False,True,True,2
-dear friend,True,False,True,2
-look,True,False,True,2
-local ace,True,False,True,2
-kalshi,False,True,True,2
-george santos,True,False,True,2
-gas prices,True,False,True,2
-gas,True,False,True,2
-game live,True,False,True,2
-gambling platforms plain,True,False,True,2
-gambling platforms,True,False,True,2
-doctor recommended,True,False,True,2
-harry,True,False,True,2
-influence our coverage,True,False,True,2
-influence,True,False,True,2
-house and senate,True,False,True,2
-hey,True,False,True,2
-harry thank,True,False,True,2
-harry enten thank,True,False,True,2
-harry enten,True,False,True,2
-harry and thank,True,False,True,2
-information,False,True,True,2
-thank,True,False,True,2
-thanksgiving,True,False,True,2
-thanksgiving in america,True,False,True,2
-thinners,True,False,True,2
-timed,False,True,True,2
-total trading,True,True,False,2
-total trading volume,True,True,False,2
-available,True,False,True,2
-banned,True,False,True,2
-billions,False,True,True,2
-billions of dollars,False,True,True,2
-blood thinners,True,False,True,2
-bonus,True,False,True,2
-soldier,False,True,True,2
-special forces,False,True,True,2
-wagers,False,True,True,2
-states new,True,False,True,2
-states new users,True,False,True,2
-stock,False,True,True,2
-supplement brand,True,False,True,2
-suspicious activity,True,False,True,2
-teleprompter,True,False,True,2
-teleprompter operator,True,False,True,2
-reporter marshall,True,False,True,2
-reporter marshall cohen,True,False,True,2
-safeguards,True,True,False,2
-brought,True,False,True,2
-capture,False,True,True,2
-santos,True,False,True,2
-scrutiny,False,True,True,2
-senate,True,False,True,2
-sports to culture,True,False,True,2
-york's,True,False,True,2
+regulate,True,True,True,3
+sports,True,True,True,3
+events,True,True,True,3
+weather,True,True,False,2
 wins,True,False,True,2
 win the senate,True,False,True,2
 win the house,True,False,True,2
+win,True,False,True,2
 weber big,True,False,True,2
-weber,True,False,True,2
-weather,True,True,False,2
-editorial employees,True,False,True,2
-election officials,True,False,True,2
-elections,False,True,True,2
-federal regulators,True,True,False,2
-financial,True,True,False,2
-financial markets,True,False,True,2
-fingertips,True,False,True,2
-flagged,True,True,False,2
-texas senate,True,False,True,2
-best brands,True,False,True,2
-america live,True,False,True,2
-allowed to use,True,False,True,2
-allowed to trade,True,False,True,2
-allowed,True,False,True,2
-use its data,True,False,True,2
-unlike,True,False,True,2
-freight,True,False,True,2
-ufo sightings,True,False,True,2
-ufo,True,False,True,2
-trade the game,True,False,True,2
-america live coverage,True,False,True,2
-disclosure,True,False,True,2
+enten thank,True,False,True,2
+events but cnn,True,False,True,2
+doctor recommended,True,False,True,2
+gum,True,False,True,2
+grill,True,False,True,2
+gracious,True,False,True,2
+goodness gracious,True,False,True,2
+george santos,True,False,True,2
+gas prices,True,False,True,2
+gas,True,False,True,2
+gannon ken van,False,True,True,2
+gannon ken,False,True,True,2
+gannon,False,True,True,2
+game live,True,False,True,2
+gambling platforms plain,True,False,True,2
+gambling platforms,True,False,True,2
 gallon,True,False,True,2
-friend a lot,True,False,True,2
-friend,True,False,True,2
-unlicensed,True,False,True,2
-place bets,False,True,True,2
-place like weber,True,False,True,2
-placing,False,True,True,2
-plain and simple,True,False,True,2
-platforms plain,True,False,True,2
-polymarket,True,False,True,2
-pop,True,False,True,2
-pop soon,True,False,True,2
-prediction market,True,True,False,2
-cnn's senior reporter,True,False,True,2
-parodontax,True,False,True,2
-participating,True,False,True,2
-partnership with kalshi,False,True,True,2
-paxton,True,False,True,2
-people putting,True,False,True,2
-senate race,True,False,True,2
-cnn editorial,True,False,True,2
-cnn does,True,False,True,2
-paid adviser,True,True,False,2
-opinion make money,True,False,True,2
-opinion make,True,False,True,2
-opinion,True,False,True,2
-operator,True,False,True,2
-perez,True,False,True,2
-odds brought,True,False,True,2
-number one pharmacist,True,False,True,2
-pharmacist recommended vitamin,True,False,True,2
-pharmacist recommended,True,False,True,2
-cnn app,True,False,True,2
-classified information,False,True,True,2
-perfect present,True,False,True,2
-perfect place,True,False,True,2
-online prediction,True,True,False,2
-senior reporter,True,False,True,2
-senior reporter marshall,True,False,True,2
-sightings,True,False,True,2
-sign,True,False,True,2
-simple as yes,True,False,True,2
-site,True,True,False,2
-billion,True,True,False,2
-chance according,True,False,True,2
-profit,False,True,True,2
-profits,True,True,False,2
-prohibited,True,False,True,2
-prohibited from participating,True,False,True,2
-putting their money,True,False,True,2
-race,True,False,True,2
+harry enten thank,True,False,True,2
+santos,True,False,True,2
+safeguards,True,True,False,2
+reporter marshall cohen,True,False,True,2
+reporter marshall,True,False,True,2
+regulation,False,True,True,2
+sports to culture,True,False,True,2
+special forces soldier,False,True,True,2
+special forces,False,True,True,2
+soldier,False,True,True,2
+vitamin and supplement,True,False,True,2
+vitamin,True,False,True,2
+venezuelan president nicolas,False,True,True,2
+venezuelan president,False,True,True,2
+venezuelan,False,True,True,2
+van dyke,False,True,True,2
+van dike,False,True,True,2
 races,True,False,True,2
+race,True,False,True,2
+putting their money,True,False,True,2
+prohibited from participating,True,False,True,2
+prohibited,True,False,True,2
+profits,True,True,False,2
+profit,False,True,True,2
+chance according,True,False,True,2
 cftc,True,False,True,2
-casinos,True,False,True,2
-prices,True,False,True,2
+sergeant,False,True,True,2
+senior reporter marshall,True,False,True,2
+senior reporter,True,False,True,2
+senate race,True,False,True,2
+senate,True,False,True,2
+seltzer,True,False,True,2
+scannell,False,True,True,2
+texas senate,True,False,True,2
 present the perfect,True,False,True,2
 predictive markets,True,True,False,2
 predictions,True,False,True,2
 prediction site,True,True,False,2
+chang,True,False,True,2
 chances,True,False,True,2
-real world,False,True,True,2
+chance to win,True,False,True,2
 chance that democrats,True,False,True,2
 chance of winning,True,False,True,2
-prediction markets,True,True,False,2
-regulation,False,True,True,2
-regulate,True,False,True,2
+capture,False,True,True,2
+brought,True,False,True,2
 recommended vitamin,True,False,True,2
 recommended,True,False,True,2
 real world events,False,True,True,2
-chance to win,True,False,True,2
-access subscription,False,False,True,1
-afib,True,False,False,1
-world unfortunately,False,False,True,1
-access subscription excuse,False,False,True,1
+real world,False,True,True,2
+president nicolas maduro,False,True,True,2
+president nicolas,False,True,True,2
+site,True,True,False,2
+simple as yes,True,False,True,2
+sign,True,False,True,2
+sightings,True,False,True,2
+bonus,True,False,True,2
+billions of dollars,False,True,True,2
+billions,False,True,True,2
+billion,True,True,False,2
+sergeant gannon ken,False,True,True,2
+sergeant gannon,False,True,True,2
+thousands of dollars,False,True,True,2
+thanksgiving in america,True,False,True,2
+thanksgiving,True,False,True,2
+thank,True,False,True,2
+perfect place,True,False,True,2
+perez,True,False,True,2
+people putting,True,False,True,2
+peer,True,False,True,2
+cnn's senior reporter,True,False,True,2
+cnn's kara scannell,False,True,True,2
+prediction market,True,True,False,2
+pop soon,True,False,True,2
+pop,True,False,True,2
+polymarket,True,False,True,2
+platforms plain,True,False,True,2
+plain and simple,True,False,True,2
+placing,False,True,True,2
+place like weber,True,False,True,2
+casinos,True,False,True,2
+prices,True,False,True,2
+cnn app,True,False,True,2
+cnn,True,False,True,2
+classified information,False,True,True,2
+teleprompter operator,True,False,True,2
+teleprompter,True,False,True,2
+talking about prediction,True,True,False,2
+suspicious activity,True,False,True,2
+supplement brand,True,False,True,2
+stock market,True,False,True,2
+stock,True,False,True,2
+states new users,True,False,True,2
+states new,True,False,True,2
+ufo,True,False,True,2
+classified,False,True,True,2
+pharmacist recommended,True,False,True,2
+perfect present,True,False,True,2
+news this morning,True,False,True,2
+news,True,False,True,2
+cnn's kara,False,True,True,2
+cnn senior reporter,True,False,True,2
+cnn editorial employees,True,False,True,2
+cnn editorial,True,False,True,2
+cnn does,True,False,True,2
+paxton,True,False,True,2
+partnership with kalshi,False,True,True,2
+participating,True,False,True,2
+parodontax,True,False,True,2
+cohen thank,True,False,True,2
+paid adviser,True,True,False,2
+opinion make money,True,False,True,2
+place bets,False,True,True,2
+pharmacist recommended vitamin,True,False,True,2
+master sergeant,False,True,True,2
+cover,True,False,True,2
+contracts,False,True,True,2
+marshall cohen thank,True,False,True,2
+opinion make,True,False,True,2
+opinion,True,False,True,2
+operator,True,False,True,2
+online prediction,True,True,False,2
+odds brought,True,False,True,2
+number one pharmacist,True,False,True,2
+note that cnn,True,False,True,2
+note,True,False,True,2
+nope no house,True,False,True,2
+nominee,True,False,True,2
+nicolas maduro,False,True,True,2
+nicolas,False,True,True,2
+lot of news,True,False,True,2
+lot of breaking,True,False,True,2
+lot,True,False,True,2
+look here chance,True,False,True,2
+look,True,False,True,2
+cpi,True,False,True,2
+coverage starts,True,False,True,2
+new york's,True,False,True,2
+new users,True,False,True,2
+mouths,True,False,True,2
+morning,True,False,True,2
+months ago,True,False,True,2
+month ago,True,False,True,2
+midterm,True,False,True,2
+memory,True,False,True,2
+master sergeant gannon,False,True,True,2
+crypto,False,True,True,2
+largest,True,False,True,2
+knowledge,False,True,True,2
+make money,True,False,True,2
+trade the game,True,False,True,2
+total trading volume,True,True,False,2
+total trading,True,True,False,2
+best brands,True,False,True,2
+banned,True,False,True,2
+timed,False,True,True,2
+allowed,True,False,True,2
+alka seltzer,True,False,True,2
+alka,True,False,True,2
+using classified information,False,True,True,2
+major,True,False,True,2
+maduro,False,True,True,2
+johnny,True,False,True,2
+job nature,True,False,True,2
+iron,True,False,True,2
+dems,True,False,True,2
+democrats win,True,False,True,2
+december,False,True,True,2
+dear friend,True,False,True,2
+local ace,True,False,True,2
+live the largest,True,False,True,2
+live coverage starts,True,False,True,2
+live,True,False,True,2
+lidocaine,True,False,True,2
+lets you trade,True,False,True,2
+lets,True,False,True,2
+leave,True,False,True,2
+laws,False,True,True,2
+influence our coverage,True,False,True,2
+house peer,True,False,True,2
+house nope,True,False,True,2
+disclosure cnn,True,False,True,2
+disclosure,True,False,True,2
+dike,False,True,True,2
+hey,True,False,True,2
+harry thank,True,False,True,2
+ken van dyke,False,True,True,2
+ken van,False,True,True,2
+ken paxton,True,False,True,2
+kelce,True,False,True,2
+kara scannell,False,True,True,2
+kara,False,True,True,2
+kalshi we use,False,True,True,2
+kalshi,False,True,True,2
+elections,False,True,True,2
+election officials,True,False,True,2
+editorial employees,True,False,True,2
+harriet and thank,True,False,True,2
+harriet,True,False,True,2
+harold,True,False,True,2
+harbor freight,True,False,True,2
+harbor,True,False,True,2
+hands,True,True,False,2
+ebook,True,False,True,2
+dyke,False,True,True,2
+dollars,False,True,True,2
+involving,False,True,True,2
+investor,True,True,False,2
+inside information,True,False,True,2
+information,False,True,True,2
+harry enten,True,False,True,2
+harry and thank,True,False,True,2
+harry,True,False,True,2
+harriet thank,True,False,True,2
+using classified,False,True,True,2
+uses its data,True,False,True,2
+uses,True,False,True,2
+use their data,True,False,True,2
+use its data,True,False,True,2
+available,True,False,True,2
+app,True,False,True,2
+unlike,True,False,True,2
+unlicensed,True,False,True,2
+ufo sightings,True,False,True,2
+employees are prohibited,True,False,True,2
+employees,True,False,True,2
+events but editorial,True,False,True,2
+wagers,False,True,True,2
+according,True,False,True,2
+world events,False,True,True,2
+vitamin today,True,False,True,2
+federal regulators,True,True,False,2
+favored,True,False,True,2
+excuse me sir,True,False,True,2
+york's,True,False,True,2
+world's largest,True,False,True,2
+addiction,True,False,True,2
+ace this christmas,True,False,True,2
+ace,True,False,True,2
+accused of using,False,True,True,2
+accused,False,True,True,2
+weber,True,False,True,2
+van,False,True,True,2
+america live coverage,True,False,True,2
+allowed to use,True,False,True,2
+allowed to trade,True,False,True,2
+enten,True,False,True,2
+flagged,True,True,False,2
+fingertips,True,False,True,2
+financial markets,True,False,True,2
+financial,True,True,False,2
+editorial,True,False,True,2
+ebook to answer,True,False,True,2
+friend a lot,True,False,True,2
+friend,True,False,True,2
+freight,True,False,True,2
+free ebook,True,False,True,2
+forces soldier,False,True,True,2
+ziprecruiter,True,False,False,1
+able to create,True,False,False,1
+able to make,True,False,False,1
+academic,False,True,False,1
 academic work,False,True,False,1
+access subscription,False,False,True,1
+access subscription excuse,False,False,True,1
 according to kalshi,False,False,True,1
 account,False,True,False,1
 accounts,False,True,False,1
-accused,False,True,False,1
-adam,False,True,False,1
-additional costs,True,False,False,1
-adhesion,True,False,False,1
-adjust,False,False,True,1
-wish money,True,False,False,1
-alka seltzer,True,False,False,1
-alka,True,False,False,1
-alien sightings grocery,True,False,False,1
-alien sightings,True,False,False,1
 alien,True,False,False,1
 album this month,True,False,False,1
 album,True,False,False,1
 al azraq,True,False,False,1
 al,True,False,False,1
 ahead crank,True,False,False,1
+ah,True,False,False,1
 ago look,False,False,True,1
-able to create,True,False,False,1
+afib,True,False,False,1
 adviser to kalshi,False,True,False,1
 adviser,False,True,False,1
 adjust your position,False,False,True,1
-weather to news,True,False,False,1
+adjust,False,False,True,1
+adhesion,True,False,False,1
+win rate,False,True,False,1
+white house teleprompter,True,False,False,1
+fine,True,False,False,1
+financial actually,True,False,False,1
+federal,False,True,False,1
+fed,False,False,True,1
+favorite,False,False,True,1
+facing,False,True,False,1
+eye redness,False,False,True,1
+eye irritation temporary,False,False,True,1
 eye irritation,False,False,True,1
 extra costs,True,False,False,1
+exploding,False,False,True,1
 expense in al,True,False,False,1
 expense,True,False,False,1
 expectations not preferences,False,False,True,1
 expectations,False,False,True,1
 expect scattered showers,True,False,False,1
-expect scattered,True,False,False,1
-excuse,False,False,True,1
-exciting partnership,True,False,False,1
-exciting,True,False,False,1
+exchange,True,False,False,1
 everything's a lie,True,False,False,1
 everything's,True,False,False,1
 events trade,True,False,False,1
 event and select,False,False,True,1
 event,False,False,True,1
-federal,False,True,False,1
-favorite,False,False,True,1
-empire today com,False,False,True,1
-empire today,False,False,True,1
-empire,False,False,True,1
-election night,False,False,True,1
-election,False,False,True,1
-ebook to answer,True,False,False,1
-ebook,True,False,False,1
-eats,True,False,False,1
-earnings,True,False,False,1
-dyke,False,False,True,1
-dyck,False,True,False,1
-dryers use,True,False,False,1
-facing,False,True,False,1
-eye irritation temporary,False,False,True,1
-futures,False,False,True,1
-funny,True,False,False,1
-freight tools,False,False,True,1
-freight costs,True,False,False,1
-freight built,False,False,True,1
-free from uncomfortable,True,False,False,1
-free ebook,True,False,False,1
-founder,False,True,False,1
-forces soldier,False,False,True,1
+entertainment,True,False,False,1
+engineered steel blades,False,False,True,1
+engineered steel,False,False,True,1
+forces,False,True,False,1
+football,False,False,True,1
 foot container,True,False,False,1
 follow the recipe,True,False,False,1
 focus trade,True,False,False,1
 fingertips kalshi,False,False,True,1
 fine heather,True,False,False,1
-fine,True,False,False,1
-financial actually,True,False,False,1
+election night,False,False,True,1
+election,False,False,True,1
+efficient,True,False,False,1
+futures trading commission,False,False,True,1
+futures trading,False,False,True,1
+futures,False,False,True,1
+funny,True,False,False,1
+fresh pet,False,False,True,1
+freight tools,False,False,True,1
+freight costs,True,False,False,1
+freight built,False,False,True,1
+free from uncomfortable,True,False,False,1
+founder,False,True,False,1
+form of gambling,False,False,True,1
+exciting partnership,True,False,False,1
+exciting,True,False,False,1
+gas prices rise,True,False,False,1
+gas prices actually,True,False,False,1
+game moves,False,False,True,1
+game,False,False,True,1
+gambling operation,True,False,False,1
 gambling laws,False,False,True,1
-dryers,True,False,False,1
-dozens,False,True,False,1
-dollars,False,True,False,1
-doj,False,True,False,1
-does that snoring,True,False,False,1
-dive,True,False,False,1
-district inching,True,False,False,1
-disinformation,False,True,False,1
-dimmer dark vision,False,False,True,1
-dimmer dark,False,False,True,1
-dimmer,False,False,True,1
 gambling addiction,True,False,False,1
 gaining,False,False,True,1
 gabriel perez,True,False,False,1
 gabriel,True,False,False,1
+ends december,False,False,True,1
+end of year,True,False,False,1
+empire today com,False,False,True,1
+empire today,False,False,True,1
+empire,False,False,True,1
+elton,False,False,True,1
+good old,True,False,False,1
+good guthrie,True,False,False,1
+goalies can use,True,False,False,1
+goalies,True,False,False,1
+gigi brandon heather,True,False,False,1
+gigi brandon fine,True,False,False,1
 gigi brandon,True,False,False,1
 gigi,True,False,False,1
 giannis antetokounmpo,True,False,False,1
 giannis,True,False,False,1
+getting tough jobs,False,False,True,1
+getting tough,False,False,True,1
 george,True,False,False,1
 gavin,False,False,True,1
 gas washing machines,True,False,False,1
 gas washing,True,False,False,1
-gas prices rise,True,False,False,1
-gas prices actually,True,False,False,1
-gannon ken van,False,False,True,1
-gannon ken,False,False,True,1
-gannon,False,False,True,1
-game moves,False,False,True,1
-game,False,False,True,1
-gambling operation,True,False,False,1
+guaranteed visit empire,False,False,True,1
+guaranteed visit,False,False,True,1
+grocery prices,True,False,False,1
+grocery,True,False,False,1
+greece looking good,True,False,False,1
 greece looking,True,False,False,1
 greece look,True,False,False,1
 greece,True,False,False,1
@@ -413,16 +462,17 @@ great product,True,False,False,1
 great prices went,True,False,False,1
 great prices,True,False,False,1
 gop nominee,False,False,True,1
+gop,False,False,True,1
 goodness,False,False,True,1
-good old,True,False,False,1
-good guthrie,True,False,False,1
-goalies can use,True,False,False,1
-goalies,True,False,False,1
-gigi brandon heather,True,False,False,1
-gigi brandon fine,True,False,False,1
-hands now reality,True,False,False,1
-hands ah,True,False,False,1
-hand sounds great,True,False,False,1
+earnings,True,False,False,1
+dyke used,False,True,False,1
+dyck,False,True,False,1
+dryers use,True,False,False,1
+dryers,True,False,False,1
+dozens,False,True,False,1
+doj,False,True,False,1
+does that snoring,True,False,False,1
+doctor recommended personal,True,False,False,1
 hand sounds,True,False,False,1
 halftime,False,False,True,1
 gut,True,False,False,1
@@ -430,51 +480,24 @@ gummies from nature,False,False,True,1
 gummies,False,False,True,1
 gum experts,True,False,False,1
 gubernatorial,False,False,True,1
-guaranteed visit empire,False,False,True,1
-guaranteed visit,False,False,True,1
-grocery prices,True,False,False,1
-grocery,True,False,False,1
-green,False,False,True,1
-greece looking good,True,False,False,1
-dike,False,False,True,1
-develop after lunchtime,True,False,False,1
-develop,True,False,False,1
-detour with david,False,False,True,1
-deposit limits,True,False,False,1
-deposit,True,False,False,1
-depending,False,False,True,1
-democrats,False,False,True,1
-democratic nominee,False,False,True,1
-democratic chances,False,False,True,1
-democratic,False,False,True,1
-dem,False,False,True,1
-decisions while optimizing,True,False,False,1
-happen miss,True,False,False,1
-happen and unlike,False,False,True,1
-happen,False,False,True,1
-hedge,True,False,False,1
-heather,True,False,False,1
-heartburn,True,False,False,1
-heard of kelce,False,False,True,1
-heard of kalshi,False,False,True,1
 heard,False,False,True,1
 headaches and eye,False,False,True,1
+hasn't,True,False,False,1
 harry's plus,True,False,False,1
 harry's,True,False,False,1
 harbor freight tools,False,False,True,1
 harbor freight built,False,False,True,1
-harbor freight,False,False,True,1
-harbor,False,False,True,1
 happy harry's plus,True,False,False,1
 happy harry's,True,False,False,1
-dimensions,False,False,True,1
-house,False,False,True,1
-hot to trot,False,False,True,1
-hot,False,False,True,1
-hood,False,False,True,1
-honey robitussin,False,False,True,1
-holiday,False,False,True,1
+happen miss,True,False,False,1
+happen and unlike,False,False,True,1
+happen,False,False,True,1
+hands now reality,True,False,False,1
+hands ah,True,False,False,1
+hand sounds great,True,False,False,1
+eats,True,False,False,1
 history has taught,True,False,False,1
+hike,False,False,True,1
 hendricks takes,True,False,False,1
 hendricks martinez hendricks,True,False,False,1
 hendricks martinez,True,False,False,1
@@ -484,30 +507,43 @@ hendricks,True,False,False,1
 hello,True,False,False,1
 hedge natural gas,True,False,False,1
 hedge natural,True,False,False,1
-illegal gambling operation,True,False,False,1
-illegal gambling,True,False,False,1
-illegal,False,True,False,1
-idea trade,True,False,False,1
-hurts we use,True,False,False,1
-hurts,True,False,False,1
-hundreds of thousands,False,True,False,1
+hedge,True,False,False,1
+heather,True,False,False,1
+heartburn,True,False,False,1
+heard of kelce,False,False,True,1
+heard of kalshi,False,False,True,1
+dive,True,False,False,1
+district inching,True,False,False,1
+disinformation,False,True,False,1
+dimmer dark vision,False,False,True,1
+dimmer dark,False,False,True,1
+dimmer,False,False,True,1
+dimensions,False,False,True,1
+different models,True,False,False,1
+different metrics,False,False,True,1
+develop after lunchtime,True,False,False,1
+develop,True,False,False,1
+deposit limits,True,False,False,1
+honey robitussin,False,False,True,1
+honey,False,False,True,1
+hon,True,False,False,1
+holiday,False,False,True,1
+hundreds,False,True,False,1
+human way,False,False,True,1
 house trade live,True,False,False,1
 house trade,True,False,False,1
 house teleprompter operator,True,False,False,1
 house teleprompter,True,False,False,1
-house peer,False,False,True,1
 house of representatives,False,False,True,1
-house nope,False,False,True,1
 house live trade,True,False,False,1
 house live,True,False,False,1
-information that hasn't,True,False,False,1
-information comes,False,False,True,1
-indictment,False,True,False,1
-incumbents,False,False,True,1
-increases in freight,True,False,False,1
-increased daily package,True,False,False,1
-increased daily,True,False,False,1
-inching him closer,True,False,False,1
+house and senate,True,False,False,1
+house,False,False,True,1
+hot to trot,False,False,True,1
+hot,False,False,True,1
+horizon,False,False,True,1
+hood,False,False,True,1
+doctor about skyrizi,False,False,True,1
 inching,True,False,False,1
 impossible odds,True,False,False,1
 impossible,True,False,False,1
@@ -516,22 +552,51 @@ important information,True,False,False,1
 implies,False,False,True,1
 implants i wish,True,False,False,1
 implant,True,False,False,1
+illegal gambling operation,True,False,False,1
+illegal gambling,True,False,False,1
+illegal,False,True,False,1
+idea trade,True,False,False,1
+hurts we use,True,False,False,1
+hurts,True,False,False,1
+hurdles on directv,False,False,True,1
+hundreds of thousands,False,True,False,1
+internal,True,False,False,1
 interests,True,False,False,1
 intense pain,True,False,False,1
+informed i trade,True,False,False,1
+informed,True,False,False,1
+information to place,False,True,False,1
+information to make,False,False,True,1
+information that hasn't,True,False,False,1
+information comes,False,False,True,1
+influence,True,False,False,1
+indictment,False,True,False,1
+incumbents,False,False,True,1
+increases in freight,True,False,False,1
+increased daily package,True,False,False,1
+increased daily,True,False,False,1
+inching him closer,True,False,False,1
+democrats,False,False,True,1
+democratic nominee,False,False,True,1
+democratic nomination,False,False,True,1
+democratic chances,False,False,True,1
+dem,False,False,True,1
+decisions while optimizing,True,False,False,1
 decisions,True,False,False,1
 deal on streaming,False,False,True,1
 data analyst harry,False,False,True,1
-data analyst,False,False,True,1
-darn,False,False,True,1
-dark vision headaches,False,False,True,1
-dark vision,False,False,True,1
-daily temperatures primarily,True,False,False,1
-daily temperatures,True,False,False,1
-daily package processing,True,False,False,1
-daily package,True,False,False,1
-daily,True,False,False,1
-informed i trade,True,False,False,1
-informed,True,False,False,1
+iran war,False,False,True,1
+iran,False,True,False,1
+investing,False,True,False,1
+investigations,False,True,False,1
+international site,False,True,False,1
+international,False,True,False,1
+internal operations,True,False,False,1
+jon,False,False,True,1
+joints,True,False,False,1
+joint reducing intense,True,False,False,1
+joint reducing,True,False,False,1
+johnny b,False,False,True,1
 joel stephanie nicholas,True,False,False,1
 joel stephanie,True,False,False,1
 joel,True,False,False,1
@@ -541,14 +606,13 @@ january,False,True,False,1
 irritation temporary dimmer,False,False,True,1
 irritation temporary,False,False,True,1
 irritation,False,False,True,1
-iran war,False,False,True,1
-iran,False,True,False,1
-investing,False,True,False,1
-investigations,False,True,False,1
-international site,False,True,False,1
-internal operations,True,False,False,1
-internal,True,False,False,1
-kalshi we use,False,False,True,1
+deposit,True,False,False,1
+depending,False,False,True,1
+kelce yes,False,False,True,1
+kasie,True,False,False,1
+kardia,False,False,True,1
+kalshi yes,False,False,True,1
+kalshi yeah lets,False,False,True,1
 kalshi trade,False,False,True,1
 kalshi is available,False,False,True,1
 kalshi are gambling,False,False,True,1
@@ -559,60 +623,103 @@ jr,False,True,False,1
 joy today quality,False,False,True,1
 joy today,False,False,True,1
 joy of traveling,False,False,True,1
-jon,False,False,True,1
-joints,True,False,False,1
-joint reducing intense,True,False,False,1
-joint reducing,True,False,False,1
-johnny b,False,False,True,1
-kelce yes,False,False,True,1
+jon ossoff,False,False,True,1
+darn,False,False,True,1
+dark vision headaches,False,False,True,1
+dark vision,False,False,True,1
+daily temperatures primarily,True,False,False,1
+daily temperatures,True,False,False,1
+daily package processing,True,False,False,1
+daily package,True,False,False,1
+daily,True,False,False,1
+d from neuriva,False,False,True,1
 culture entertainment,True,False,False,1
 culture and unlike,True,False,False,1
 cryptocurrency,False,True,False,1
-crypto,False,True,False,1
-crossword midfield crossing,True,False,False,1
-crossword midfield,True,False,False,1
-crossword,True,False,False,1
-crank the volume,True,False,False,1
-crank,True,False,False,1
-covers,True,False,False,1
-kasie,True,False,False,1
-kara scannell,False,False,True,1
-kara,False,False,True,1
-kalshi yes,False,False,True,1
-kalshi yeah lets,False,False,True,1
+largest prediction,True,False,False,1
+klitschko,True,False,False,1
+key corporate decisions,True,False,False,1
+key corporate,True,False,False,1
+liquid,True,False,False,1
+likely outcome,True,False,False,1
+lifetime ban,True,False,False,1
+life ahead,True,False,False,1
 lie i love,True,False,False,1
 lie,True,False,False,1
 liberty,True,False,False,1
 lets you live,True,False,False,1
 let me read,True,False,False,1
+legal,False,True,False,1
 left blood thinners,True,False,False,1
 left blood,True,False,False,1
-lawsuit,True,False,False,1
+lawsuits,False,True,False,1
 late one night,True,False,False,1
 largest prediction market,True,False,False,1
-largest prediction,True,False,False,1
-klitschko,True,False,False,1
-key corporate decisions,True,False,False,1
-key corporate,True,False,False,1
-ken van dyke,False,False,True,1
-ken van,False,False,True,1
-looked,False,True,False,1
-look at good,True,False,False,1
-longtime teleprompter operator,True,False,False,1
-longtime teleprompter,True,False,False,1
-long sleeves,True,False,False,1
-long shot,False,True,False,1
+data analyst,False,False,True,1
+criminal charges,False,True,False,1
+criminal case involving,False,False,True,1
+criminal case,False,False,True,1
+criminal,False,True,False,1
+created memory,False,False,True,1
+create,True,False,False,1
+crank the volume,True,False,False,1
+crank,True,False,False,1
+covers,True,False,False,1
+coverage,True,False,False,1
+living vividly,False,False,True,1
 live view,False,False,True,1
 live trade,True,False,False,1
 live results,True,False,False,1
 live coverage,True,False,False,1
 live as plays,True,False,False,1
-live,True,False,False,1
-liquid,True,False,False,1
-likely outcome,True,False,False,1
-lifetime ban,True,False,False,1
-life ahead,True,False,False,1
-cough relief,False,False,True,1
+lunchtime and continue,True,False,False,1
+lunchtime,True,False,False,1
+loved my smile,True,False,False,1
+looks good,True,False,False,1
+looking good guthrie,True,False,False,1
+looking good,True,False,False,1
+looked,False,True,False,1
+look at good,True,False,False,1
+longtime teleprompter operator,True,False,False,1
+longtime teleprompter,True,False,False,1
+long term short,False,False,True,1
+long sleeves,True,False,False,1
+long shot,False,True,False,1
+crossword midfield crossing,True,False,False,1
+crossword midfield,True,False,False,1
+crossword,True,False,False,1
+market at ice,True,False,False,1
+marco,False,False,True,1
+manipulation,False,True,False,1
+mandatory blind,False,False,True,1
+mandatory,False,False,True,1
+man tell,True,False,False,1
+makes streaming easier,False,False,True,1
+makes streaming,False,False,True,1
+make predictions,True,False,False,1
+make a certain,True,False,False,1
+majority chance,False,False,True,1
+major increases,True,False,False,1
+maine senate race,False,False,True,1
+maine senate,False,False,True,1
+machines and dryers,True,False,False,1
+machines,True,False,False,1
+martinez hendricks,True,False,False,1
+martinez,True,False,False,1
+markets saying,True,False,False,1
+markets on kelce,True,False,False,1
+markets like polymarket,True,False,False,1
+markets like kalshi,False,True,False,1
+market the chance,True,False,False,1
+market that lets,True,False,False,1
+market site,True,False,False,1
+market platform,True,False,False,1
+market odds,True,False,False,1
+market look,True,False,False,1
+market harbor freight,True,False,False,1
+market harbor,True,False,False,1
+market did,True,False,False,1
+market chance,True,False,False,1
 cough,False,False,True,1
 costs of new,True,False,False,1
 costs if prices,True,False,False,1
@@ -625,57 +732,28 @@ corporate,True,False,False,1
 copd,True,False,False,1
 contract,False,False,True,1
 continue into tonight,True,False,False,1
-context,False,True,False,1
-container,True,False,False,1
-looking good,True,False,False,1
-man tell,True,False,False,1
-makes streaming easier,False,False,True,1
-makes streaming,False,False,True,1
-make predictions,True,False,False,1
-make a certain,True,False,False,1
-majority chance,False,False,True,1
-major increases,True,False,False,1
-maine senate race,False,False,True,1
-maine senate,False,False,True,1
-machines and dryers,True,False,False,1
-machines,True,False,False,1
-lunchtime and continue,True,False,False,1
-lunchtime,True,False,False,1
-loved my smile,True,False,False,1
-looks good,True,False,False,1
-looking good guthrie,True,False,False,1
-markets on kelce,True,False,False,1
-markets like polymarket,True,False,False,1
-markets like kalshi,False,True,False,1
-market that lets,True,False,False,1
-market site,True,False,False,1
-market platform,True,False,False,1
-market odds,True,False,False,1
-market look,True,False,False,1
-market harbor freight,True,False,False,1
-market harbor,True,False,False,1
-market did,True,False,False,1
-market chance,True,False,False,1
-market at ice,True,False,False,1
-marco rubio,False,False,True,1
-marco,False,False,True,1
-manipulation,False,True,False,1
-metrics,False,False,True,1
-metal handle,False,False,True,1
-mentioned,False,True,False,1
-menthol,False,False,True,1
-memory 3 d,False,False,True,1
-memory,False,False,True,1
-meet your match,True,False,False,1
-max strength,True,False,False,1
-match on ziprecruiter,True,False,False,1
 master,False,True,False,1
 martinez it's hendricks,True,False,False,1
 martinez in real,True,False,False,1
 martinez hendricks martinez,True,False,False,1
-martinez hendricks,True,False,False,1
-martinez,True,False,False,1
-markets saying,True,False,False,1
+military,False,True,False,1
+midterm victory martinez,True,False,False,1
+midterm victory,True,False,False,1
+midfield crossing,True,False,False,1
+midfield,True,False,False,1
+metrics,False,False,True,1
+metal handle,False,False,True,1
+mentioned,False,True,False,1
+memory support,False,False,True,1
+memory long term,False,False,True,1
+memory long,False,False,True,1
+memory 3 d,False,False,True,1
+meet your match,True,False,False,1
+max strength,True,False,False,1
+match on ziprecruiter,True,False,False,1
+cough relief,False,False,True,1
+music markets,True,False,False,1
+music elton,False,False,True,1
 music charts alien,True,False,False,1
 music charts,True,False,False,1
 music,True,False,False,1
@@ -683,22 +761,21 @@ movie scores music,True,False,False,1
 movie scores,True,False,False,1
 movie,True,False,False,1
 moves,False,False,True,1
-months ago,False,False,True,1
 money wasn't,True,False,False,1
 money,False,False,True,1
+mites,False,False,True,1
+mission,False,True,False,1
 million,False,True,False,1
-military,False,True,False,1
-midterm victory martinez,True,False,False,1
-midterm victory,True,False,False,1
-midfield crossing,True,False,False,1
-midfield,True,False,False,1
-company's,True,False,False,1
-company,False,True,False,1
-new information,False,False,True,1
-new carpet,False,False,True,1
+military operation,False,True,False,1
+military intelligence,False,True,False,1
+neurologist,False,False,True,1
+neuriva created memory,False,False,True,1
+neuriva created,False,False,True,1
 neuriva,False,False,True,1
+netted,False,True,False,1
 nearly 1 million,False,True,False,1
 nearly,False,True,False,1
+nba cup,False,False,True,1
 natural gas washing,True,False,False,1
 natural gas prices,True,False,False,1
 natural gas,True,False,False,1
@@ -707,29 +784,6 @@ nationwide and lets,True,False,False,1
 nationwide,True,False,False,1
 musick markets,True,False,False,1
 musick,True,False,False,1
-music markets,True,False,False,1
-new season,True,False,False,1
-new information comes,False,False,True,1
-consumer cellular,False,False,True,1
-consumer,False,False,True,1
-considerably,False,False,True,1
-congressman george santos,False,False,True,1
-congressman george,False,False,True,1
-confidential,False,True,False,1
-concerns,False,True,False,1
-complicated,True,False,False,1
-competitor's offer guaranteed,False,False,True,1
-competitor's offer,False,False,True,1
-competitor's,False,False,True,1
-compared,False,True,False,1
-company's internal operations,True,False,False,1
-company's internal,True,False,False,1
-nominee look,False,False,True,1
-nominee according,False,False,True,1
-night papa,True,False,False,1
-night my papa,True,False,False,1
-night in america,False,False,True,1
-night but papa,True,False,False,1
 nicholas paul klitschko,True,False,False,1
 nicholas paul,True,False,False,1
 nicholas paltzik,True,False,False,1
@@ -740,7 +794,65 @@ nfl,False,False,True,1
 newsom,False,False,True,1
 new tariffs,True,False,False,1
 new season premieres,True,False,False,1
+new season,True,False,False,1
+new rules,False,False,True,1
+new information comes,False,False,True,1
+new information,False,False,True,1
+new carpet,False,False,True,1
+neurologist about vyvgart,False,False,True,1
+consumer,False,False,True,1
+considerably,False,False,True,1
+congressman george santos,False,False,True,1
+congressman george,False,False,True,1
+confidential,False,True,False,1
+concerns,False,True,False,1
+complicated,True,False,False,1
+compared,False,True,False,1
+company's internal operations,True,False,False,1
+company's internal,True,False,False,1
+company's,True,False,False,1
+companies,False,True,False,1
+commodity futures trading,False,False,True,1
+commodity futures,False,False,True,1
+night but papa,True,False,False,1
+night,False,False,True,1
+offer guaranteed visit,False,False,True,1
+offer guaranteed,False,False,True,1
+offer a live,False,False,True,1
+offer,False,False,True,1
+odds look,False,False,True,1
+note cnn,True,False,False,1
+nope,False,False,True,1
+non surgical treatment,False,False,True,1
+non surgical,False,False,True,1
+nominee look,False,False,True,1
+nominee according,False,False,True,1
+night papa,True,False,False,1
+night my papa,True,False,False,1
+night in america,False,False,True,1
+context,False,True,False,1
+container,True,False,False,1
+pain penetrating deep,True,False,False,1
+pain penetrating,True,False,False,1
+paid,False,True,False,1
+package processing capacity,True,False,False,1
+package processing,True,False,False,1
+oven,True,False,False,1
+outcomes,False,False,True,1
+ossoff,False,False,True,1
+optimizing the company's,True,False,False,1
+optimizing,True,False,False,1
+opinion with kalshi,False,False,True,1
+operations and financial,True,False,False,1
+operation,False,True,False,1
+online betting,True,False,False,1
+old one night,True,False,False,1
+offshore,False,True,False,1
+commodity,False,False,True,1
+commission,False,False,True,1
 comment,False,True,False,1
+coming soon,False,False,True,1
+comes,False,False,True,1
 come on coach,True,False,False,1
 com with robinhood,False,False,True,1
 com with robin,False,False,True,1
@@ -749,46 +861,14 @@ com bringing,False,False,True,1
 collar stays stiff,True,False,False,1
 collar stays,True,False,False,1
 collar,True,False,False,1
-coffee,True,False,False,1
-code tv,True,False,False,1
-note cnn,True,False,False,1
-nope no house,False,False,True,1
-nope,False,False,True,1
-non surgical treatment,False,False,True,1
-non surgical,False,False,True,1
-ossoff,False,False,True,1
-optimizing the company's,True,False,False,1
-optimizing,True,False,False,1
-opinion with kalshi,False,False,True,1
-operations and financial,True,False,False,1
-online betting,True,False,False,1
-old one night,True,False,False,1
-offshore,False,True,False,1
-offering,False,True,False,1
-offer guaranteed visit,False,False,True,1
-offer guaranteed,False,False,True,1
-offer a live,False,False,True,1
-offer,False,False,True,1
-odds look,False,False,True,1
-companies,False,True,False,1
-commission,False,False,True,1
-coach,True,False,False,1
-cnn's kara scannell,False,False,True,1
-cnn's kara,False,False,True,1
+papa,True,False,False,1
+paltzik,True,False,False,1
+palshetkar,True,False,False,1
 cnn's,False,True,False,1
+cnn on election,False,False,True,1
 cnn excuse,False,False,True,1
 cnn employees,True,False,False,1
 cnn chief data,False,False,True,1
-cnn chief,False,False,True,1
-cnn app excuse,False,False,True,1
-pain penetrating,True,False,False,1
-pain caused,False,False,True,1
-paid,False,True,False,1
-package processing capacity,True,False,False,1
-package processing,True,False,False,1
-oven,True,False,False,1
-outcomes,False,False,True,1
-peer,False,False,True,1
 peak performance,False,False,True,1
 paul klitschko,True,False,False,1
 paul,True,False,False,1
@@ -800,19 +880,13 @@ participating in prediction,True,False,False,1
 participate in key,True,False,False,1
 participate,True,False,False,1
 papa said everything's,True,False,False,1
-papa,True,False,False,1
-paltzik,True,False,False,1
-palshetkar,True,False,False,1
-pain penetrating deep,True,False,False,1
-cloudy,True,False,False,1
-cloud,True,False,False,1
-closer,True,False,False,1
 climb,False,False,True,1
-classified,False,True,False,1
 choose joy today,False,False,True,1
 choose joy,False,False,True,1
 chief data analyst,False,False,True,1
-chief data,False,False,True,1
+pharmacist,False,False,True,1
+person,True,False,False,1
+perfect,True,False,False,1
 people's expectations,False,False,True,1
 people's,False,False,True,1
 people don't realize,False,False,True,1
@@ -820,25 +894,24 @@ people buy,False,False,True,1
 penetrating deep,True,False,False,1
 peer trading,False,False,True,1
 peer to peer,False,False,True,1
-polls,False,False,True,1
-polling data,False,False,True,1
-polling,False,False,True,1
+code tv,True,False,False,1
+coach,True,False,False,1
 politics,True,False,False,1
 political candidates,True,False,False,1
 plus we'll beat,False,False,True,1
 plays unfold,True,False,False,1
 plays,True,False,False,1
 platform kalshi,False,False,True,1
+plan it's covid,True,False,False,1
 placed a trade,True,False,False,1
-pharmacist,False,False,True,1
-person,True,False,False,1
+cnn chief,False,False,True,1
+cnn app excuse,False,False,True,1
 cnn and watch,True,False,False,1
 cnn and streaming,False,False,True,1
 cnn analysis,False,False,True,1
 cloudy high,True,False,False,1
-prediction market site,True,False,False,1
-prediction market platform,True,False,False,1
-prediction market odds,True,False,False,1
+cloudy,True,False,False,1
+cloud,True,False,False,1
 prediction market look,True,False,False,1
 prediction market harbor,True,False,False,1
 prediction market did,True,False,False,1
@@ -852,9 +925,9 @@ position,False,False,True,1
 popular prediction,True,False,False,1
 pop culture,True,False,False,1
 polymarket and kalshi,False,False,True,1
-predicts,True,False,False,1
-prediction platforms,True,False,False,1
-prediction platform,False,True,False,1
+polls,False,False,True,1
+polling data,False,False,True,1
+polling,False,False,True,1
 chicago i trade,True,False,False,1
 chicago,True,False,False,1
 check the live,True,False,False,1
@@ -863,11 +936,14 @@ charts alien,True,False,False,1
 charts,True,False,False,1
 charges,False,True,False,1
 charged,False,True,False,1
-chang,False,False,True,1
 chance to adjust,False,False,True,1
 chance of taking,False,False,True,1
-chance look,False,False,True,1
+prediction platforms,True,False,False,1
+prediction platform,False,True,False,1
 prediction markets saying,True,False,False,1
+prediction market site,True,False,False,1
+prediction market platform,True,False,False,1
+prediction market odds,True,False,False,1
 prices we placed,True,False,False,1
 prices two hands,True,False,False,1
 prices rise,True,False,False,1
@@ -877,23 +953,23 @@ prices actually,True,False,False,1
 price of natural,True,False,False,1
 price,True,False,False,1
 presidential,False,True,False,1
-president nicolas maduro,False,False,True,1
-president nicolas,False,False,True,1
 premium metal handle,False,False,True,1
 premium metal,False,False,True,1
 preferences people buy,False,False,True,1
 preferences people,False,False,True,1
 preferences,False,False,True,1
-chance democrats,False,False,True,1
+predicts,True,False,False,1
+chief data,False,False,True,1
 ceo shane,False,True,False,1
 ceo,False,True,False,1
 cellular,False,False,True,1
 causes pain,True,False,False,1
+causes,True,False,False,1
 caught the attention,False,False,True,1
 cash,False,False,True,1
-carpet or flooring,False,False,True,1
-carpet,False,False,True,1
-car bye,True,False,False,1
+case involving,False,False,True,1
+product great prices,True,False,False,1
+product great,True,False,False,1
 processing capacity,True,False,False,1
 prime cuts,True,False,False,1
 primary,False,False,True,1
@@ -913,9 +989,10 @@ protect younger,True,False,False,1
 protect,True,False,False,1
 prosecutors,False,True,False,1
 profited,False,True,False,1
-product great prices,True,False,False,1
-product great,True,False,False,1
+chance look,False,False,True,1
 chance he wins,True,False,False,1
+chance democrats,False,False,True,1
+recommended personal,True,False,False,1
 recipe,True,False,False,1
 reason we're able,True,False,False,1
 reality tv,True,False,False,1
@@ -930,17 +1007,15 @@ razor big mad,True,False,False,1
 razor big,True,False,False,1
 razor,True,False,False,1
 rate,False,True,False,1
-raising,False,True,False,1
 raid,False,True,False,1
-relief for hours,False,False,True,1
-releasing an album,True,False,False,1
-releasing,True,False,False,1
-regulations,False,True,False,1
-regulating,True,False,False,1
-regulates,False,False,True,1
-regarding,False,True,False,1
-regard,False,True,False,1
-reflect people's expectations,False,False,True,1
+buy and sell,False,False,True,1
+buy,False,False,True,1
+built for tool,False,False,True,1
+buick,True,False,False,1
+bubble will pop,True,False,False,1
+bubble,True,False,False,1
+bringing the ball,False,False,True,1
+bringing,False,False,True,1
 reflect people's,False,False,True,1
 reflect,False,False,True,1
 referred dozens,False,True,False,1
@@ -948,7 +1023,28 @@ referred,False,True,False,1
 reducing intense pain,True,False,False,1
 reducing intense,True,False,False,1
 redistricting,False,False,True,1
-born,True,False,False,1
+recommended personal ekg,True,False,False,1
+ring com,False,False,True,1
+republican nominee,False,False,True,1
+representatives,False,False,True,1
+relief for hours,False,False,True,1
+releasing an album,True,False,False,1
+releasing,True,False,False,1
+regulating,True,False,False,1
+regulates,False,False,True,1
+regard,False,True,False,1
+reflect people's expectations,False,False,True,1
+carpet or flooring,False,False,True,1
+carpet,False,False,True,1
+car bye,True,False,False,1
+capture of venezuelan,False,True,False,1
+calcium,True,False,False,1
+buyers,True,False,False,1
+scores,True,False,False,1
+scattered showers,True,False,False,1
+scattered,True,False,False,1
+save on beds,True,False,False,1
+salonpas,True,False,False,1
 root,True,False,False,1
 rocket,False,False,True,1
 robitussin,False,False,True,1
@@ -960,26 +1056,8 @@ risks,True,False,False,1
 rise it eats,True,False,False,1
 rise,True,False,False,1
 ringing the bell,False,False,True,1
-ring com,False,False,True,1
-republican primary,False,False,True,1
-republican nominee,False,False,True,1
-representatives,False,False,True,1
-save on beds,True,False,False,1
-salonpas,True,False,False,1
-safelite,False,False,True,1
-calcium,True,False,False,1
-buy and sell,False,False,True,1
-buy,False,False,True,1
-built for tool,False,False,True,1
-bubble will pop,True,False,False,1
-bubble,True,False,False,1
-bringing the ball,False,False,True,1
-bringing,False,False,True,1
-brandon heather,True,False,False,1
-brandon fine heather,True,False,False,1
-brandon fine,True,False,False,1
-brandon,True,False,False,1
-born late,True,False,False,1
+sell contracts,False,False,True,1
+sell,False,False,True,1
 self driving,False,False,True,1
 select yes,False,False,True,1
 select,False,False,True,1
@@ -991,11 +1069,31 @@ seconds cough,False,False,True,1
 second,False,False,True,1
 seats,False,False,True,1
 season premieres,True,False,False,1
+scrutiny,False,True,False,1
 scores music charts,True,False,False,1
 scores music,True,False,False,1
-scores,True,False,False,1
-scattered showers,True,False,False,1
-scattered,True,False,False,1
+brandon heather,True,False,False,1
+brandon fine heather,True,False,False,1
+brandon fine,True,False,False,1
+brandon,True,False,False,1
+born late,True,False,False,1
+born,True,False,False,1
+books,True,False,False,1
+blood thinners,True,False,False,1
+blockchain,False,True,False,1
+blades premium metal,False,False,True,1
+blades premium,False,False,True,1
+blades,False,False,True,1
+sentiment,False,False,True,1
+senate races,False,False,True,1
+senate nominee,False,False,True,1
+sells,True,False,False,1
+smile i wish,True,False,False,1
+sleeves,True,False,False,1
+sites like kalshi,False,True,False,1
+site kalshi,False,False,True,1
+sir,False,False,True,1
+simplisafe,False,False,True,1
 simple looks good,True,False,False,1
 simple looks,True,False,False,1
 simple,True,False,False,1
@@ -1006,46 +1104,23 @@ showers,True,False,False,1
 shot,False,True,False,1
 shareholder,True,False,False,1
 shane,False,True,False,1
-sentiment,False,False,True,1
-senate races,False,False,True,1
-senate nominee,False,False,True,1
-seltzer,True,False,False,1
-sell contracts,False,False,True,1
-sell,False,False,True,1
-sleeves,True,False,False,1
-sites like kalshi,False,True,False,1
-blockchain,False,True,False,1
-blades premium metal,False,False,True,1
-blades premium,False,False,True,1
-blades,False,False,True,1
-black friday,False,False,True,1
-biggest prediction market,True,False,False,1
-biggest prediction,True,False,False,1
-biggest expense,True,False,False,1
-biggest,True,False,False,1
-big plus,True,False,False,1
-big mad,True,False,False,1
-site kalshi,False,False,True,1
-sir,False,False,True,1
-simplisafe,False,False,True,1
+stand,True,False,False,1
 sportsbooks,False,False,True,1
 sports to news,True,False,False,1
+sports the economy,True,False,False,1
 sports gambling,False,False,True,1
+sports books,True,False,False,1
 sports book,False,True,False,1
 sports betting,False,False,True,1
 spokesperson,False,True,False,1
 splash,True,False,False,1
 speeches,True,False,False,1
-special forces soldier,False,False,True,1
 sounds great,True,False,False,1
-soothing,False,False,True,1
-somewhat,False,False,True,1
+soldier accused,False,True,False,1
 software,False,True,False,1
 snoring,True,False,False,1
 smiling,False,False,True,1
-smile i wish,True,False,False,1
 stock trading,False,False,True,1
-stock market,False,False,True,1
 stiff all day,True,False,False,1
 stephanie nicholas paul,True,False,False,1
 stephanie nicholas paltzik,True,False,False,1
@@ -1055,30 +1130,45 @@ stephanie,True,False,False,1
 steel blades premium,False,False,True,1
 steel blades,False,False,True,1
 stays stiff,True,False,False,1
+stays,True,False,False,1
 stay more informed,True,False,False,1
 stay,True,False,False,1
 states senate,False,False,True,1
+state of new,False,False,True,1
 stand for insider,True,False,False,1
-stand,True,False,False,1
-supplement,False,False,True,1
-superior adhesion,True,False,False,1
-suffer through painful,True,False,False,1
 subscription with robin,False,False,True,1
 subscription excuse,False,False,True,1
 subscription,False,False,True,1
 styles of beautiful,False,False,True,1
 stroke risk,True,False,False,1
 strength liquid,True,False,False,1
+strength,True,False,False,1
 streamstore makes streaming,False,False,True,1
 streamstore makes,False,False,True,1
 streaming the streamstore,False,False,True,1
+streaming on cnn,False,False,True,1
 streaming next day,False,False,True,1
 streaming live,False,False,True,1
 streaming easier,False,False,True,1
 streaming,False,False,True,1
-temperatures primarily,True,False,False,1
-temperatures,True,False,False,1
-team standing,False,False,True,1
+stop fighting,False,False,True,1
+biggest prediction market,True,False,False,1
+biggest prediction,True,False,False,1
+biggest night,False,False,True,1
+biggest expense,True,False,False,1
+biggest,True,False,False,1
+big plus,True,False,False,1
+big mad,True,False,False,1
+big green,False,False,True,1
+big game,True,False,False,1
+betting market,False,True,False,1
+better half,False,False,True,1
+better food,False,False,True,1
+better chance,False,False,True,1
+bets on polymarket,False,False,True,1
+suing,True,False,False,1
+suffer through painful,True,False,False,1
+taupin,False,False,True,1
 taught,True,False,False,1
 talarico,False,False,True,1
 takes another district,True,False,False,1
@@ -1092,73 +1182,79 @@ surveillance,False,True,False,1
 surgical treatment,False,False,True,1
 surgical,False,False,True,1
 support three dimensions,False,False,True,1
-thousands of dollars,False,True,False,1
+supplement,False,False,True,1
+superior adhesion,True,False,False,1
+today bringing,False,False,True,1
+tiny cloud,True,False,False,1
+tiny,True,False,False,1
+timmy,True,False,False,1
+timed bets,False,False,True,1
+thinners,True,False,False,1
 texas senate race,False,False,True,1
-texas,False,False,True,1
-big green,False,False,True,1
-betting market,False,True,False,1
-better half,False,False,True,1
-better food,False,False,True,1
-better chance,False,False,True,1
-best smile,False,False,True,1
+term short term,False,False,True,1
+term short,False,False,True,1
+term and working,False,False,True,1
+temporary dimmer dark,False,False,True,1
+temporary dimmer,False,False,True,1
+temperatures primarily,True,False,False,1
+temperatures,True,False,False,1
+technically,False,True,False,1
+team standing,False,False,True,1
+bernie taupin,False,False,True,1
 benefit,True,False,False,1
 bell with robin,False,False,True,1
 beautiful new carpet,False,False,True,1
 beautiful new,False,False,True,1
-beat any competitor's,False,False,True,1
-temporary dimmer dark,False,False,True,1
-temporary dimmer,False,False,True,1
-tool people,False,False,True,1
-tool,False,False,True,1
-tonight how's,True,False,False,1
-today with robinhood,False,False,True,1
+beautiful,True,False,False,1
+ban,False,False,True,1
+ball,False,False,True,1
+baby i love,True,False,False,1
+azraq is natural,True,False,False,1
+azraq,True,False,False,1
 today with robin,False,False,True,1
 today quality gummies,False,False,True,1
 today quality,False,False,True,1
 today hello,True,False,False,1
 today excuse,False,False,True,1
-today com,False,False,True,1
-today bringing,False,False,True,1
-tiny cloud,True,False,False,1
-tiny,True,False,False,1
-timmy,True,False,False,1
-timing,False,True,False,1
-timed bets,False,False,True,1
-ball,False,False,True,1
-baby i love,True,False,False,1
-azraq is natural,True,False,False,1
-azraq,True,False,False,1
-average person,True,False,False,1
-average,True,False,False,1
-available nationwide,True,False,False,1
-athlete shareholder,True,False,False,1
-athlete,True,False,False,1
-arthritis causes pain,True,False,False,1
-arthritis causes,True,False,False,1
-apps,True,False,False,1
-trade kalshi,False,False,True,1
-trade daily temperatures,True,False,False,1
-trade daily,True,False,False,1
-total,False,True,False,1
-turnout,False,False,True,1
-trying to focus,True,False,False,1
-trump endorsement,False,False,True,1
-trouble as hendricks,True,False,False,1
-trot,False,False,True,1
-traded,False,False,True,1
-trade that predicts,True,False,False,1
-trade simple looks,True,False,False,1
-trade simple,True,False,False,1
 trade on prediction,True,False,False,1
 trade on musick,True,False,False,1
 trade on music,True,False,False,1
 trade live,True,False,False,1
 trade kalshi trade,False,False,True,1
-banning,False,False,True,1
-ban,False,False,True,1
+trade kalshi,False,False,True,1
+trade daily temperatures,True,False,False,1
+trade daily,True,False,False,1
+tough jobs,False,False,True,1
+total,False,True,False,1
+tools are getting,False,False,True,1
+tool people,False,False,True,1
+tool,False,False,True,1
+tonight how's,True,False,False,1
+today with robinhood,False,False,True,1
+best smile,False,False,True,1
+umbrellas,True,False,False,1
+u s special,False,False,True,1
+u s soldier,False,False,True,1
+u s house,False,False,True,1
+u,False,True,False,1
+tv,True,False,False,1
+turnout,False,False,True,1
+trying to focus,True,False,False,1
+trump endorsement,False,False,True,1
+trouble as hendricks,True,False,False,1
+trot,False,False,True,1
+trading commission,False,False,True,1
+traded,False,False,True,1
+trade that predicts,True,False,False,1
+trade simple looks,True,False,False,1
+trade simple,True,False,False,1
+unlike sports,False,False,True,1
+unlike polls,False,False,True,1
 unlike other apps,True,False,False,1
+unlicensed gambling,False,False,True,1
 unitedhealthcare,True,False,False,1
 united states senate,False,False,True,1
+unit,False,True,False,1
 unfold,True,False,False,1
 underdog against impossible,True,False,False,1
 underdog,True,False,False,1
@@ -1168,42 +1264,58 @@ uncomfortable long,True,False,False,1
 uncomfortable,True,False,False,1
 umbrellas expect scattered,True,False,False,1
 umbrellas expect,True,False,False,1
-umbrellas,True,False,False,1
-u s house,False,False,True,1
-u,False,True,False,1
-tv,True,False,False,1
-use prediction markets,True,False,False,1
+average,True,False,False,1
+available nationwide,True,False,False,1
+athlete shareholder,True,False,False,1
+athlete,True,False,False,1
+ask your neurologist,False,False,True,1
+ask your doctor,False,False,True,1
+arthritis causes pain,True,False,False,1
+arthritis causes,True,False,False,1
+apps,True,False,False,1
 app excuse,False,False,True,1
 antetokounmpo,True,False,False,1
 anonymous,False,True,False,1
-announcements,False,False,True,1
-analyst harry enten,False,False,True,1
-analyst harry,False,False,True,1
-analyst,False,False,True,1
-america november,False,False,True,1
-allows,True,False,False,1
-use prediction,True,False,False,1
+annual enrollment,False,False,True,1
 use,True,False,False,1
 upgrading,True,False,False,1
-unlimited plan,False,False,True,1
-unlike sports,False,False,True,1
-unlike polls,False,False,True,1
+unlike sportsbooks,False,False,True,1
+analyst,False,False,True,1
+analysis,False,True,False,1
+america november,False,False,True,1
+america live,True,False,False,1
+allows,True,False,False,1
+allege,False,True,False,1
+using code,True,False,False,1
+using,False,True,False,1
+used classified information,False,True,False,1
+used classified,False,True,False,1
+use these markets,True,False,False,1
+use their hands,True,False,False,1
+use prediction sites,True,False,False,1
+use prediction markets,True,False,False,1
+use prediction,True,False,False,1
+average person,True,False,False,1
+victory martinez hendricks,True,False,False,1
+victory martinez,True,False,False,1
+vicks vaporub,False,False,True,1
 vicks,False,False,True,1
-venezuelan president nicolas,False,False,True,1
-venezuelan president,False,False,True,1
+venezuela,False,True,False,1
 vaporub,False,False,True,1
 vance,False,False,True,1
-van dyke,False,False,True,1
+van dyke used,False,True,False,1
 van dyck,False,True,False,1
-van dike,False,False,True,1
 usps has increased,True,False,False,1
 usps ground,True,False,False,1
 usps,True,False,False,1
 using code tv,True,False,False,1
-using code,True,False,False,1
-use these markets,True,False,False,1
-use their hands,True,False,False,1
-use prediction sites,True,False,False,1
+announcements,False,False,True,1
+analyst harry enten,False,False,True,1
+analyst harry,False,False,True,1
+welcomes,True,False,False,1
+weber big green,False,False,True,1
+weather to news,True,False,False,1
+way to health,False,False,True,1
 water welcomes,True,False,False,1
 washing machines,True,False,False,1
 washing,True,False,False,1
@@ -1212,43 +1324,39 @@ warming,True,False,False,1
 wagered,False,True,False,1
 voluntarily,True,False,False,1
 visit empire today,False,False,True,1
-visit empire,False,False,True,1
 visit consumer cellular,False,False,True,1
 visit consumer,False,False,True,1
 vision headaches,False,False,True,1
 view,False,False,True,1
-victory martinez hendricks,True,False,False,1
-victory martinez,True,False,False,1
-vicks vaporub,False,False,True,1
+additional costs,True,False,False,1
+workshop,False,False,True,1
+working memory support,False,False,True,1
+working memory,False,False,True,1
+wolf,True,False,False,1
 wish money wasn't,True,False,False,1
-younger users,True,False,False,1
-younger,True,False,False,1
-young adults,False,False,True,1
+wish money,True,False,False,1
 wish i loved,True,False,False,1
 wish,True,False,False,1
-wisconsin,False,False,True,1
 winning as new,False,False,True,1
 winning,False,False,True,1
 win unlike polls,False,False,True,1
 win unlike,False,False,True,1
-win rate,False,True,False,1
-ziprecruiter,True,False,False,1
-white house teleprompter,True,False,False,1
-welcomes,True,False,False,1
-weber big green,False,False,True,1
-entertainment,True,False,False,1
-engineered steel blades,False,False,True,1
-engineered steel,False,False,True,1
-ends december,False,False,True,1
-end of year,True,False,False,1
+win the presidency,False,False,True,1
+alien sightings grocery,True,False,False,1
+alien sightings,True,False,False,1
+expect scattered,True,False,False,1
+excuse,False,False,True,1
+younger users,True,False,False,1
+younger,True,False,False,1
+young adults,False,False,True,1
 yes contract,False,False,True,1
 yes,False,False,True,1
 year over year,False,False,True,1
 year if natural,True,False,False,1
+year harbor freight,False,False,True,1
+year harbor,False,False,True,1
 xfinity members,False,False,True,1
-xfinity imagine,True,False,False,1
 wrongdoing,False,True,False,1
 world's largest prediction,True,False,False,1
-able to make,True,False,False,1
-academic,False,True,False,1
-wolf,True,False,False,1
+world's,False,False,True,1
+world unfortunately,False,False,True,1

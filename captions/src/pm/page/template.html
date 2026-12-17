@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediction markets on CNN: what we found</title>
+<style>
+:root{--ink:#191919;--mute:#5c5c5c;--line:#e3e3e3;--blue:#1f6fcb;--wash:#f0f6fd}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+p{margin:0}
+#app{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr) auto;height:100vh}
+#app.slim{grid-template-columns:200px minmax(0,1fr) auto}
+#findings{overflow-y:auto;border-right:1px solid var(--line);padding:22px 24px 16px;display:flex;flex-direction:column}
+#top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:29px;line-height:1.16;letter-spacing:-.015em;margin:0;text-wrap:balance}
+#sub{margin-top:10px;font-size:16px;color:#333}
+.btn{border:1px solid #b9b9b9;background:#fff;border-radius:5px;padding:5px 11px;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--wash)}.btn[aria-pressed=true],.btn[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+ol{list-style:none;margin:18px 0 0;padding:0}
+li{border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}
+.f{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 8px}
+.f:hover{background:var(--wash)}
+.num{font-size:27px;font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.num.long{font-size:20px}.ttl{font-size:17px;font-weight:600;line-height:1.28}.sh{display:none}
+li.on{background:var(--wash)}li.on .num{color:var(--blue)}
+.more{padding:0 12px 14px 134px}.more .lim{margin-top:7px;font-size:13px;color:var(--mute)}
+li:not(.on) .more{display:none}
+#foot{margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.slim #findings{padding:14px 10px}.slim h1,.slim #sub,.slim .ttl,.slim .more,.slim #src{display:none}
+.slim ol{margin-top:12px}.slim .f{grid-template-columns:1fr;gap:1px;padding:10px 8px}.slim .num{font-size:21px}.slim .num.long{font-size:17px}
+.slim .sh{display:block;font-size:13px;color:#333}
+#stage{display:flex;flex-direction:column;min-width:0;min-height:0}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 8px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+#tabs .btn,#cams .btn{font-size:14px;padding:7px 13px;border-color:#8a8a8a}
+#explore{font-size:14px;font-weight:600;padding:8px 15px;background:var(--blue);border-color:var(--blue);color:#fff}#explore:hover{background:#18599f}
+#explore[aria-expanded=true]{background:var(--ink);border-color:var(--ink)}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.1);box-shadow:0 0 0 5px rgba(31,111,203,.22)}}
+@media(prefers-reduced-motion:no-preference){.nudge{animation:nudge .7s ease-in-out 3}}
+#units{display:inline-flex;align-items:center;gap:0;margin-right:10px}#units .lab{font-size:13px;color:#5c5c5c;margin-right:6px}
+#units .btn{font-size:14px;padding:7px 12px;border-color:#8a8a8a;border-radius:0}#units .btn:first-of-type{border-radius:6px 0 0 6px}#units .btn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+#units .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#plot{flex:1;min-height:0}
+#status{min-height:60px;flex:none;padding:6px 16px 12px;font-size:13px;color:var(--mute)}
+#opts{width:272px;overflow-y:auto;border-left:1px solid var(--line);padding:16px;font-size:14px}
+#opts h2{font-size:16px;margin:0 0 2px}#opts p{font-size:12px;color:var(--mute)}
+fieldset{min-width:0;border:0;padding:0;margin:15px 0 0}legend{font-weight:600;padding:0;margin-bottom:4px}
+#opts label{display:flex;gap:6px;align-items:baseline;margin:3px 0}#opts label.row{justify-content:space-between;align-items:center}
+#opts select,#opts input[type=date],#opts input[type=number]{font-size:13px;padding:4px 5px;border:1px solid #b9b9b9;border-radius:4px;background:#fff;width:138px;flex:none}
+#opts input:disabled,#opts select:disabled{background:#f3f3f3;color:#777}
+#rh{border-left:3px solid var(--blue);padding-left:8px;margin:4px 0 0}
+dialog{border:1px solid #bbb;border-radius:8px;max-width:720px;width:calc(100vw - 32px);max-height:86vh;padding:24px 28px}
+dialog::backdrop{background:rgba(0,0,0,.35)}dialog h2{margin:0 0 12px;font-size:22px}dt{font-weight:650;margin-top:13px}dd{margin:2px 0 0}
+@media(max-width:900px){#app,#app.slim{display:flex;flex-direction:column;height:auto}
+ #findings{display:contents}#top,#sub,ol,#foot{margin:0;padding:12px 16px}#top{order:0}#sub{order:1;padding-top:0}#stage{order:2;position:sticky;top:0;background:#fff;z-index:2;height:58vh;border-bottom:1px solid var(--line)}ol{order:3}#foot{order:4}
+ #opts{order:2;width:auto;border:0;border-bottom:1px solid var(--line)}.f{grid-template-columns:92px 1fr}.more{padding-left:16px}#slim{display:none}h1{font-size:25px}}
+</style></head><body>
+<div id="app">
+<section id="findings" aria-label="Findings">
+ <div id="top"><h1>__HEADLINE__</h1><button class="btn" id="slim" aria-pressed="false">Collapse</button></div>
+ <div id="sub">__SUBLINE__</div>
+ <ol id="list"></ol>
+ <div id="foot"><button class="btn" id="how">How we counted</button><span id="src">CNN closed captions, __SPAN__</span></div>
+</section>
+<section id="stage" aria-label="Chart">
+ <div id="bar"><div id="tabs"></div><span id="units" role="group" aria-label="What to count"><span class="lab">Count</span><button class="btn" data-u="minutes" title="A minute with three matches counts once">Minutes</button><button class="btn" data-u="matches" title="A minute with three matches counts three times">Matches</button></span><span id="cams"><button class="btn" data-c="time">Time across</button> <button class="btn" data-c="date">Date across</button> <button class="btn" data-c="top">From above</button></span>
+ <button class="btn" id="explore" aria-expanded="false" aria-controls="opts">Explore the data yourself</button></div>
+ <div id="plot" role="img"></div><div id="status" aria-live="polite"></div>
+</section>
+<aside id="opts" hidden aria-label="Chart options">
+ <h2>Options</h2><p>Every choice is independent.</p>
+ <fieldset><legend>View</legend><label class="row">Chart<select id="view"><option value="3d">3D surface</option><option value="heat">Heatmap</option><option value="trend">Trend over time</option><option value="day">Average day</option></select></label>
+ <label class="row">Lines<select id="split"><option value="none">One total</option><option value="text">Templated or not</option><option value="kalshi">With or without Kalshi</option><option value="term">One per term</option><option value="ads">Which Kalshi ad (stacked)</option></select></label></fieldset>
+ <fieldset id="seeds"><legend>Terms (any ticked term counts)</legend></fieldset>
+ <fieldset><legend>Filter</legend>
+ <label class="row">Text<select id="kind"><option value="all">All</option><option value="1">Templated</option><option value="0">Non-templated</option></select></label>
+ <label class="row">Kalshi<select id="kal"><option value="all">With or without</option><option value="1">Only with Kalshi</option><option value="0">Only without Kalshi</option></select></label>
+ <label class="row">Show<select id="show"></select></label>
+ <label class="row">Days<select id="dow"><option value="all">All days</option><option value="wd">Mon–Fri</option><option value="we">Sat–Sun</option><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label>
+ <label class="row">From<input type="date" id="from"></label><label class="row">To<input type="date" id="to"></label></fieldset>
+ <fieldset><legend>Height</legend>
+ <label class="row">Count<select id="unit"><option value="matches">Matches</option><option value="minutes">Minutes</option><option value="programmes">Programmes</option></select></label>
+ <label class="row">Normalization<select id="norm"><option value="none">None</option><option value="hours">Per 1,000 hours</option><option value="words">Per million words</option><option value="programmes">Per 100 programmes</option></select></label>
+ <label class="row">Scale<select id="scale"><option value="auto">Auto (fit data)</option><option value="fixed">Fixed</option></select></label>
+ <label class="row">Axis max<input type="number" id="zmax" min="0" step="any" disabled></label>
+ <p>Fixed locks the current maximum, so heights stay comparable while you change other options.</p></fieldset>
+ <fieldset><legend>Grid</legend>
+ <label class="row">Time slot<select id="slot"><option value="1">15 minutes</option><option value="2">30 minutes</option><option value="4">1 hour</option></select></label>
+ <label class="row">Date step<select id="step"><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label></fieldset>
+ <fieldset><p>Matches count every occurrence, so “Kalshi prediction market” gives one match for each term if both are ticked. Minutes and programmes count once.</p><p style="margin-top:8px">The Text and Kalshi filters keep or drop whole minutes: a minute is templated if any ticked term in it is.</p></fieldset>
+</aside></div>
+<dialog id="method" aria-labelledby="mh"><h2 id="mh" tabindex="-1" style="outline:none">How we counted</h2>__METHOD__<p style="margin-top:20px"><button class="btn" id="close">Close</button></p></dialog>
+__SCRIPTS__
+<script>
+const $=i=>document.getElementById(i),D=DATA,F=D.findings,BLUE='#257de0',ORANGE='#e0731d',INK='#191919',FONT={family:'system-ui,-apple-system,"Segoe UI",sans-serif',color:INK,size:13};
+const RAMP=['#eef4fc','#b9d5f6','#7fb2ee','#257de0','#14549c','#0a2c55'].map((c,i)=>[i/5,c]),TERMCOL=['#257de0','#14345e','#e0731d','#6a4ce2','#00946f','#777777'];
+const DAY0=Date.parse(D.day0+'T00:00Z'),MS=864e5,iso=d=>new Date(DAY0+d*MS).toISOString().slice(0,10),dayOf=s=>Math.round((Date.parse(s+'T00:00Z')-DAY0)/MS);
+const clock=q=>{const m=(240+q*15)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},slotOf=t=>{const[h,m]=t.split(':');return((+h*60+ +m+1200)%1440)/15};
+const C={x:0,y:0,z:-.2},CAMS={time:{eye:{x:.42,y:-1.85,z:.95},center:C},date:{eye:{x:1.85,y:-.42,z:.95},center:C},top:{eye:{x:0,y:-.01,z:2},center:C}};
+const UNIT={matches:'Matches',minutes:'Minutes with a match',programmes:'Programmes with a match'},NORM={none:'',hours:' per 1,000 captioned hours',words:' per million words',programmes:' per 100 programmes'};
+const label=v=>v.unit==='programmes'&&v.norm==='programmes'?'% of programmes with a match':UNIT[v.unit]+NORM[v.norm];
+const MARKS=[[D.announced,'Partnership announced, 2 Dec 2025','dash']];
+// rows: one programme x 15-min slot; events: [row, minute, term, templated, matches]
+const [day,slot,show,mins,words,prog]=D.rows,N=day.length,firstDay=day.reduce((a,b)=>Math.min(a,b)),lastDay=day.reduce((a,b)=>Math.max(a,b));
+const kalshiMin=new Set(D.events.filter(e=>e[2]<2).map(e=>e[1])),misMin=new Set(D.events.filter(e=>e[2]===1).map(e=>e[1])),insMin=new Set(D.insiderAd);
+const partOf=m=>misMin.has(m)?'mis':insMin.has(m)?'ins':'other';
+const BASE={view:'3d',split:'none',kind:'all',kal:'all',show:'all',dow:'all',from:iso(firstDay),to:iso(lastDay),unit:'minutes',norm:'hours',scale:'auto',zmax:'',slot:'2',step:'week'};
+let unitPref=null,cam=CAMS.time,locked={},cur=[0,0],notes=[],custom=false;
+D.terms.forEach((t,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" value="${i}">`;l.append(t);$('seeds').append(l)});
+{const p=document.createElement('p');p.id='rh';p.textContent=D.robinhoodNote;$('seeds').append(p)}
+const boxes=[...document.querySelectorAll('#seeds input')];
+$('show').add(new Option('All shows','all'));D.showOrder.forEach(i=>$('show').add(new Option(D.shows[i],i)));
+for(const k of['from','to']){$(k).min=BASE.from;$(k).max=BASE.to}
+
+// ---------------------------------------------------------------- counting
+function count(v,terms,mode){ // mode: grid | trend | day
+ const d0=dayOf(v.from),d1=dayOf(v.to),q=mode==='trend'?96:+v.slot,nx=96/q;
+ const ym=d=>{const t=new Date(DAY0+d*MS);return t.getUTCFullYear()*12+t.getUTCMonth()};
+ const f=mode==='day'?()=>0:{day:d=>d,week:d=>Math.floor((d+D.dow0)/7),month:ym}[v.step],b0=f(d0),ny=f(d1)-b0+1;
+ const start=y=>mode==='day'?v.from:v.step==='day'?iso(y+b0):v.step==='week'?iso((y+b0)*7-D.dow0):`${(y+b0)/12|0}-${String((y+b0)%12+1).padStart(2,'0')}-01`;
+ const G=()=>new Float64Array(nx*ny),R={nx,ny,q,start,f,b0,d0,d1,M:G(),W:G(),P:G(),H:G(),HP:G(),HM:G(),hits:0,matches:0};
+ const cell=new Int32Array(N).fill(-1),seen=new Set();
+ for(let r=0;r<N;r++){const d=day[r];if(d<d0||d>d1)continue;const w=(d+D.dow0)%7;
+  if(v.dow==='wd'?w>4:v.dow==='we'?w<5:v.dow!=='all'&&w!=v.dow)continue;
+  if(v.show!=='all'&&show[r]!=v.show)continue;
+  const c=(f(d)-b0)*nx+(slot[r]/q|0);cell[r]=c;R.M[c]+=mins[r];R.W[c]+=words[r];
+  const key=prog[r]*1e7+c;if(!seen.has(key)){seen.add(key);R.P[c]++}}
+ const on=new Set(terms),templ=new Set();
+ for(const[r,m,s,t]of D.events)if(t&&on.has(s))templ.add(m);
+ const um=new Set(),up=new Set();
+ for(const[r,m,s,t,n]of D.events){const c=cell[r];if(c<0||!on.has(s))continue;
+  if(v.kind!=='all'&&templ.has(m)!=(v.kind==='1'))continue;
+  if(v.kal!=='all'&&kalshiMin.has(m)!=(v.kal==='1'))continue;
+  if(v.part&&partOf(m)!==v.part)continue;
+  R.HM[c]+=n;R.matches+=n;if(!um.has(m)){um.add(m);R.H[c]++;R.hits++}
+  const key=prog[r]*1e7+c;if(!up.has(key)){up.add(key);R.HP[c]++}}
+ const num={matches:R.HM,minutes:R.H,programmes:R.HP}[v.unit],den={none:null,hours:R.M,words:R.W,programmes:R.P}[v.norm],mul={none:1,hours:6e4,words:1e6,programmes:100}[v.norm];
+ R.u=Array.from(num,(n,i)=>R.M[i]?n/(den?den[i]:1)*mul:null);R.max=R.u.reduce((a,b)=>b>a?b:a,0);
+ return R}
+const fmt=u=>u===null?'no captions':u.toLocaleString('en',{maximumFractionDigits:u<10?2:0});
+const span=(v,s)=>(v.step==='week'?'Week of ':'')+(v.step==='month'?s.slice(0,7):s);
+const raw=(R,i)=>`${R.HM[i]} matches in ${R.H[i]} of ${R.M[i].toLocaleString('en')} captioned minutes, ${R.HP[i]} of ${R.P[i].toLocaleString('en')} programmes`;
+
+// ---------------------------------------------------------------- drawing
+function state(){const v={};for(const k in BASE)v[k]=$(k).value;v.from=v.from||BASE.from;v.to=v.to||BASE.to;v.terms=boxes.filter(b=>b.checked).map(b=>+b.value);return v}
+function groups(v){if(v.view!=='trend'&&v.view!=='day')return[[null,v,v.terms,BLUE]];
+ if(v.split==='text')return[['Templated',{...v,kind:'1'},v.terms,'#0f766e'],['Not templated',{...v,kind:'0'},v.terms,'#c27c00']];
+ if(v.split==='kalshi')return[['With Kalshi',{...v,kal:'1'},v.terms,BLUE],['Without Kalshi',{...v,kal:'0'},v.terms,'#555555']];
+ if(v.split==='term')return v.terms.map(t=>[D.terms[t],v,[t],TERMCOL[t]]);
+ if(v.split==='ads')return[['Ads where the name is misheard',{...v,part:'mis'},v.terms,BLUE],['“Doesn\'t stand for insider trading” ad',{...v,part:'ins'},v.terms,'#c27c00'],['Everything else',{...v,part:'other'},v.terms,'#a3a3a3']];
+ return[[null,v,v.terms,BLUE]]}
+function lock(v,max){const key=v.unit+'|'+v.norm+'|'+({trend:'t',day:'d'}[v.view]||'g');
+ if(v.scale==='fixed'){if(!(locked[key]>0))locked[key]=+(max||1).toPrecision(4);max=locked[key]}
+ $('zmax').disabled=v.scale!=='fixed';$('zmax').value=+(max||1).toPrecision(4);$('zmax').dataset.key=key;return max||1}
+const hover={align:'left',bgcolor:'#fff',bordercolor:BLUE,font:{color:INK,size:13}};
+const config={responsive:true,displaylogo:false,modeBarButtonsToRemove:['select2d','lasso2d','toggleSpikelines','tableRotation','resetCameraLastSave3d']};
+function draw(){
+ const v=state(),L=label(v),flat=v.view==='trend'||v.view==='day';
+ $('rh').hidden=!v.terms.includes(5);$('units').hidden=false;document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===v.unit));$('cams').hidden=v.view!=='3d';$('split').disabled=!flat;$('slot').disabled=v.view==='trend';$('step').disabled=v.view==='day';
+ if(dayOf(v.to)<dayOf(v.from)){$('status').textContent='The “From” date is after the “To” date.';return}
+ const gs=groups(v).map(([n,w,t,c])=>({n,c,R:count(w,t,flat?v.view:'grid')})),total=gs.length>1?count(v,v.terms,flat?v.view:'grid'):gs[0]?.R||count(v,[],'grid');
+ const stack=v.view==='trend'&&v.split==='ads',peak=stack?total.max:Math.max(0,...gs.map(g=>g.R.max)),max=lock(v,peak),R=total,over=(stack?[total]:gs).reduce((a,g)=>a+(g.R||g).u.filter(u=>u>max*1.001).length,0);
+ const next=R.ny&&v.step!=='day'?R.start(R.ny):null,partial=v.view==='trend'&&next&&iso(R.d1+1)<next;
+ let tr=[],lay={margin:{l:64,r:24,t:24,b:52},font:innerWidth<600?{...FONT,size:10}:FONT,showlegend:false,hoverlabel:hover,annotations:[],shapes:[],paper_bgcolor:'#fff',plot_bgcolor:'#fff'};
+ const marks=MARKS.filter(m=>{const d=dayOf(m[0]);return d>=R.d0&&d<=R.d1});
+ const xs=[...Array(R.nx).keys()],ys=[...Array(R.ny).keys()],xt=[],xl=[];
+ for(let x=0;x<R.nx;x+=Math.max(1,8/R.q))xt.push(x-.5),xl.push(clock(Math.round(x*R.q)));
+ const pos=s=>{const d=dayOf(s);return v.step==='week'?(d+D.dow0)/7-R.b0-.5:v.step==='day'?d-R.b0:R.f(d)-R.b0};
+ const nm=n=>({x:slotOf(n.slot)/R.q|0,y:n.date?R.f(dayOf(n.date))-R.b0:null,t:n.text});
+ if(stack){
+  gs.forEach(g=>tr.push({type:'bar',name:g.n,x:ys.map(g.R.start),y:g.R.u,marker:{color:g.c,opacity:ys.map(y=>partial&&y===R.ny-1?.5:1),line:{color:'#fff',width:1}},hoverinfo:'text',textposition:'none',text:ys.map(y=>`<b>${g.n}, ${span(v,g.R.start(y))}${partial&&y===R.ny-1?' (incomplete)':''}</b><br>${L}: ${fmt(g.R.u[y])}<br>Raw: ${raw(g.R,y)}`)}));
+  lay.barmode='stack';lay.bargap=.25;lay.showlegend=true;lay.legend={orientation:'h',x:0,y:1.12,traceorder:'normal'};lay.margin.t=60;lay.hovermode='x';
+  if(partial){const a=R.start(R.ny-1)<v.from?v.from:R.start(R.ny-1),dm=(s,o)=>new Date(s+'T00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o});lay.annotations.push({x:R.start(R.ny-1),y:Math.min(total.u[R.ny-1]||0,max),text:dm(a,{day:'numeric'})+'–'+dm(iso(R.d1),{day:'numeric',month:'short'})+' only',yanchor:'bottom',showarrow:false,font:{...FONT,color:'#5c5c5c'}})}
+  lay.xaxis={type:'date',showgrid:false,linecolor:'#999',ticks:'outside',tickcolor:'#999',dtick:v.step==='month'?'M1':undefined,tickformat:v.step==='month'?'%b %Y':undefined};lay.yaxis={title:{text:L},range:[0,max*1.08],gridcolor:'#e9e9e9',zeroline:false}}
+ else if(v.view==='trend'){
+  const cut=partial&&R.ny>1?R.ny-1:R.ny,line=(g,a,b,dash)=>tr.push({type:'scatter',mode:b-a>1?'lines':'markers',name:g.n||L,x:ys.slice(a,b).map(g.R.start),y:g.R.u.slice(a,b),line:{color:g.c,width:2.5,dash},marker:{color:g.c,size:7},hoverinfo:'text',text:ys.slice(a,b).map(y=>`<b>${g.n?g.n+', ':''}${span(v,g.R.start(y))}${partial&&y===R.ny-1?' (incomplete)':''}</b><br>${L}: ${fmt(g.R.u[y])}<br>Raw: ${raw(g.R,y)}`)});
+  gs.forEach(g=>{line(g,0,cut);if(cut<R.ny){line(g,cut,R.ny);Object.assign(tr[tr.length-1].marker,{symbol:'circle-open',size:11,line:{width:2.5}})}});
+  if(cut<R.ny){const dm=(s,o)=>new Date(s+'T00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o}),a=R.start(R.ny-1)<v.from?v.from:R.start(R.ny-1),b=iso(R.d1);lay.annotations.push({x:R.start(R.ny-1),y:Math.min(max,Math.max(...gs.map(g=>g.R.u[R.ny-1]||0))),text:(a.slice(0,7)===b.slice(0,7)?dm(a,{day:'numeric'}):dm(a,{day:'numeric',month:'short'}))+'–'+dm(b,{day:'numeric',month:'short'})+' only',xanchor:'right',xshift:-12,showarrow:false,font:{...FONT,color:'#5c5c5c'}})}lay.hovermode='x';
+  if(gs.length>1){const last=gs.map(g=>({g,y:Math.min(g.R.u[g.R.ny-1]??0,max)})).sort((a,b)=>a.y-b.y);let prev=-1e9;last.forEach(o=>{const y=Math.max(o.y,prev+max*.06);prev=y;lay.annotations.push({x:R.start(R.ny-1),y,text:'<b>'+o.g.n+'</b>',xanchor:'left',xshift:6,showarrow:false,font:{...FONT,color:o.g.c}})});lay.margin.r=gs.length>2?230:128}
+  lay.xaxis={type:'date',range:[R.start(0),iso(dayOf(R.start(R.ny-1))+(partial?Math.ceil((R.d1-R.d0)*.015):0))],showgrid:false,linecolor:'#999',ticks:'outside',tickcolor:'#999'};lay.yaxis={title:{text:L},range:[0,max*1.06],gridcolor:'#e9e9e9',zeroline:false};
+  marks.forEach(m=>{lay.shapes.push({type:'line',x0:m[0],x1:m[0],yref:'paper',y0:0,y1:1,line:{color:INK,width:1.3,dash:m[2]}});lay.annotations.push({x:m[0],yref:'paper',y:1,text:m[1],...((dayOf(m[0])-R.d0)/(R.d1-R.d0)*($('plot').clientWidth-lay.margin.l-lay.margin.r)<215?{xanchor:'left',xshift:6}:{xanchor:'right',xshift:-6}),yanchor:'top',showarrow:false})})}
+ else if(v.view==='day'){
+  gs.forEach(g=>tr.push({type:gs.length>1?'scatter':'bar',mode:'lines',name:g.n||L,x:xs,y:g.R.u,marker:{color:g.c},line:{color:g.c,width:2.5},hoverinfo:'text',textposition:'none',text:xs.map(x=>`<b>${g.n?g.n+', ':''}${clock(x*g.R.q)}–${clock((x+1)*g.R.q)} ET</b><br>${L}: ${fmt(g.R.u[x])}<br>Raw: ${raw(g.R,x)}`)}));
+  if(gs.length>1)lay.showlegend=true,lay.legend={orientation:'h',y:1.08};
+  lay.bargap=.15;lay.xaxis={title:{text:'US Eastern time'},tickvals:xt,ticktext:xl,range:[-.5,R.nx-.5],linecolor:'#999',showgrid:false};lay.yaxis={title:{text:L},range:[0,max*1.1],gridcolor:'#e9e9e9',zeroline:false};
+  notes.map(nm).forEach(n=>lay.annotations.push({x:n.x,y:Math.min(gs[0].R.u[n.x]||0,max),text:'<b>'+n.t+'</b>',yanchor:'bottom',showarrow:false}))}
+ else{
+  const z=ys.map(y=>R.u.slice(y*R.nx,(y+1)*R.nx)),text=ys.map(y=>xs.map(x=>{const i=y*R.nx+x;return`<b>${span(v,R.start(y))}, ${clock(x*R.q)}–${clock((x+1)*R.q)} ET</b><br>${L}: ${fmt(R.u[i])}<br>Raw: ${raw(R,i)}`}));
+  const yt=[],yl=[],months=(R.d1-R.d0)/30.4,every=Math.max(1,Math.ceil(months/8)),a=new Date(DAY0+R.d0*MS);
+  for(let m=a.getUTCFullYear()*12+a.getUTCMonth()+(a.getUTCDate()>1?1:0);;m+=every){const s=`${m/12|0}-${String(m%12+1).padStart(2,'0')}-01`;if(dayOf(s)>R.d1)break;yt.push(pos(s));yl.push(s.slice(0,7))}
+  const cm={x:xs,y:ys,z,text,hoverinfo:'text',hoverlabel:hover,colorscale:RAMP,colorbar:{title:{text:L,side:'right'},len:.7,thickness:16}};
+  if(v.view==='3d'){
+   tr.push({...cm,type:'surface',cmin:0,cmax:max,lighting:{ambient:1,diffuse:0,specular:0,fresnel:0}});
+   const sa=[];
+   marks.forEach(m=>{const j=R.f(dayOf(m[0]))-R.b0;tr.push({type:'scatter3d',mode:'lines',x:xs,y:xs.map(()=>j),z:z[j].map(u=>Math.min(u||0,max)+.012*max),line:{color:INK,width:5,dash:m[2]},hoverinfo:'skip'});sa.push({x:cam===CAMS.time?0:R.nx-1,y:j,z:0,text:m[1],showarrow:true,arrowhead:0,ax:cam===CAMS.time?110:-120,ay:cam===CAMS.time?38:-70,font:FONT,bgcolor:'rgba(255,255,255,.85)'})});
+   lay.margin={l:0,r:0,t:0,b:0};
+   lay.scene={xaxis:{title:{text:'US Eastern time'},tickvals:xt,ticktext:xl},yaxis:{title:{text:''},tickvals:yt,ticktext:yl},zaxis:{title:{text:''},range:[0,max*1.02]},aspectmode:'manual',aspectratio:{x:1.2,y:1.2,z:.6},camera:cam,annotations:sa}}
+  else{
+   tr.push({...cm,type:'heatmap',zmin:0,zmax:max});lay.margin={l:78,r:10,t:16,b:52};
+   lay.xaxis={title:{text:'US Eastern time'},tickvals:xt,ticktext:xl,range:[-.5,R.nx-.5]};lay.yaxis={tickvals:yt,ticktext:yl,range:[R.ny-.5,-.5]};
+   marks.forEach(m=>{const y=pos(m[0]);lay.shapes.push({type:'line',x0:-.5,x1:R.nx-.5,y0:y,y1:y,line:{color:INK,width:1.3,dash:m[2]}});lay.annotations.push({x:R.nx-1,y,text:m[1],xanchor:'right',yanchor:'bottom',showarrow:false})});
+   notes.map(nm).forEach(n=>lay.annotations.push({x:n.x+.5,y:n.y,text:'<b>'+n.t+'</b>',xanchor:'left',ax:46,ay:0,arrowhead:2,arrowwidth:1.5,arrowcolor:INK,bgcolor:'rgba(255,255,255,.9)',borderpad:3}))}}
+ const kalshi=v.terms.includes(0)&&v.terms.includes(1),names=[...(kalshi?['Kalshi']:[]),...v.terms.filter(t=>!(kalshi&&t<2)).map(t=>D.terms[t])].join(', ')||'no term';
+ const extra=[v.kind==='1'?'templated only':v.kind==='0'?'non-templated only':'',v.kal==='1'?'only with Kalshi':v.kal==='0'?'only without Kalshi':'',v.show!=='all'?D.shows[v.show]:'',v.dow!=='all'?$('dow').selectedOptions[0].text:''].filter(Boolean);
+ $('status').textContent=`Showing ${names}${extra.length?' ('+extra.join(', ')+')':''}, ${v.from} to ${v.to}: ${R.matches.toLocaleString('en')} matches in ${R.hits.toLocaleString('en')} minutes.`+(R.hits?'':' Tick a term or loosen a filter.')+(over?` ${over} value${over>1?'s are':' is'} above the axis maximum (highest ${fmt(peak)}).`:'')+(partial?(stack?` Pale bar: the last ${v.step} is incomplete.`:` Open circle: the last ${v.step} is incomplete.`):'');
+ window.STATE={v,hits:R.hits,matches:R.matches,max,peak,over,groups:gs.map(g=>({n:g.n,hits:g.R.hits,u:g.R.u,H:[...g.R.H],M:[...g.R.M]}))};
+ render(tr,lay)}
+function drawWords(){
+ const W=D.words,k=Object.keys(W.kalshi).reverse(),tr=[['polymarket','Polymarket',ORANGE],['kalshi','Kalshi',BLUE]].map(([s,n,c])=>({type:'bar',orientation:'h',name:n,y:k,x:k.map(w=>W[s][w]*100),marker:{color:c},text:k.map(w=>Math.round(W[s][w]*100)+'%'),textposition:'outside',cliponaxis:false,hovertemplate:`${n}, %{y}: %{x:.1f}% of ${W.n[s].toLocaleString('en')} passages<extra></extra>`}));
+ $('cams').hidden=true;$('units').hidden=true;$('status').textContent=`Share of passages since the announcement that contain these words. Kalshi: ${W.n.kalshi.toLocaleString('en')} passages (exact spelling), Polymarket: ${W.n.polymarket}. The options do not apply to this chart.`;
+ window.STATE={words:W};
+ render(tr,{margin:{l:190,r:50,t:50,b:40},font:{...FONT,size:14},bargap:.35,bargroupgap:.08,showlegend:true,legend:{orientation:'h',x:0,y:1.1,traceorder:'reversed',font:{size:15}},hoverlabel:hover,xaxis:{range:[0,65],ticksuffix:'%',gridcolor:'#e9e9e9',zeroline:false},yaxis:{ticksuffix:'  '},paper_bgcolor:'#fff',plot_bgcolor:'#fff'})}
+let was3d=null;
+function render(tr,lay){const now=tr[0]?.type==='surface';if(was3d!==null&&was3d!==now)Plotly.purge('plot');was3d=now;
+ Plotly.react('plot',tr,lay,config).then(g=>{g.removeAllListeners?.('plotly_relayout');g.on('plotly_relayout',e=>{if(e['scene.camera'])cam=e['scene.camera']});window.READY=(window.READY||0)+1})}
+
+// ---------------------------------------------------------------- findings and controls
+F.forEach((f,i)=>{const li=document.createElement('li');li.innerHTML=`<button class="f"><span class="num${f.number.length>8?' long':''}">${f.number}</span><span class="ttl">${f.title}</span><span class="sh">${f.short}</span></button><div class="more">${f.body}<div class="lim">${f.limit}</div></div>`;
+ li.querySelector('button').onclick=()=>go(i,0);$('list').append(li)});
+function setControls(p){for(const k in BASE)$(k).value=p[k]??BASE[k];boxes.forEach((b,i)=>b.checked=(p.terms||[0,1]).includes(i));
+ locked={};if(p.scale==='fixed')locked[`${$('unit').value}|${$('norm').value}|${{trend:'t',day:'d'}[p.view]||'g'}`]=p.zmax;cam=CAMS[p.cam||'time']}
+function go(i,j,keep){cur=[i,j];custom=false;const f=F[i],p=f.steps[j];
+ document.querySelectorAll('#list li').forEach((l,k)=>{l.classList.toggle('on',k===i);l.firstChild.setAttribute('aria-expanded',k===i)});
+ notes=p.notes||[];tabs();$('plot').setAttribute('aria-label',p.alt);
+ if(!keep)history.replaceState(null,'','#finding-'+(i+1)+(j?'-'+(j+1):''));
+ if(p.view==='words'){setControls({});drawWords()}else{setControls(p);if(unitPref)$('unit').value=unitPref;draw()}}
+function tabs(){const f=F[cur[0]];$('tabs').replaceChildren();
+ if(custom){const b=document.createElement('button');b.className='btn';b.textContent='Back to finding '+(cur[0]+1);b.onclick=()=>go(...cur);$('tabs').append(b);return}
+ f.steps.forEach((s,j)=>{const b=document.createElement('button');b.className='btn';b.textContent=s.tab;b.setAttribute('aria-pressed',j===cur[1]);b.onclick=()=>go(cur[0],j);$('tabs').append(b)})}
+function change(){if(F[cur[0]].steps[cur[1]].view==='words'&&!custom)cam=CAMS.time;custom=true;notes=[];tabs();$('plot').setAttribute('aria-label','Custom chart');draw()}
+$('zmax').addEventListener('change',()=>{const u=+$('zmax').value;if(u>0)locked[$('zmax').dataset.key]=u});
+$('scale').addEventListener('change',()=>{locked={}});
+document.querySelectorAll('#opts select,#opts input').forEach(e=>e.addEventListener('change',change));
+document.querySelectorAll('#units button').forEach(b=>b.onclick=()=>{unitPref=b.dataset.u;$('unit').value=unitPref;draw()});
+$('unit').addEventListener('change',()=>{unitPref=$('unit').value});
+document.querySelectorAll('#cams button').forEach(b=>b.onclick=()=>{cam=CAMS[b.dataset.c];draw()});
+const resize=()=>Plotly.Plots.resize('plot');
+$('explore').onclick=()=>{const o=$('opts');o.hidden=!o.hidden;$('explore').setAttribute('aria-expanded',!o.hidden);$('explore').textContent=o.hidden?'Explore the data yourself':'Close options';
+ if(!o.hidden&&F[cur[0]].steps[cur[1]].view==='words'&&!custom){setControls({});change()}resize()};
+$('slim').onclick=()=>{const s=$('app').classList.toggle('slim');$('slim').textContent=s?'Expand':'Collapse';$('slim').setAttribute('aria-pressed',s);resize()};
+$('how').onclick=()=>{$('method').showModal();$('mh').focus();$('method').scrollTop=0};$('close').onclick=()=>$('method').close();
+$('method').onclick=e=>{if(e.target===$('method'))$('method').close()};
+function fromHash(){const m=location.hash.match(/^#finding-(\d+)(?:-(\d+))?$/),i=m?+m[1]-1:0,j=m&&m[2]?+m[2]-1:0;F[i]?.steps[j]?go(i,j,true):go(0,0,true)}
+addEventListener('hashchange',fromHash);fromHash();
+// on load, point once at the view tabs, then at the explore button; any click stops it
+{const seq=[[700,[...document.querySelectorAll('#tabs .btn,#units .btn')]],[3000,[$('explore')]]],timers=seq.map(([t,els])=>setTimeout(()=>els.forEach(e=>{e.classList.add('nudge');e.onanimationend=()=>e.classList.remove('nudge')}),t));
+addEventListener('pointerdown',()=>{timers.forEach(clearTimeout);document.querySelectorAll('.nudge').forEach(e=>e.classList.remove('nudge'))},{once:true})}
+</script></body></html>

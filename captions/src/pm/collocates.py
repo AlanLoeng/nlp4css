@@ -141,11 +141,14 @@ def templates(X):
             parent[i] = parent[parent[i]]
             i = parent[i]
         return i
-    for i in range(len(S)):
-        for j in range(i + 1, len(S)):
-            u = S[i] | S[j]
-            if u and len(S[i] & S[j]) / len(u) >= TEMPLATE_J:
+    seen = collections.defaultdict(list)  # shingle -> earlier contexts; only pairs sharing one can reach the threshold
+    for j, sj in enumerate(S):
+        shared = collections.Counter(i for g in sj for i in seen[g])
+        for i, n in shared.items():
+            if n / (len(S[i]) + len(sj) - n) >= TEMPLATE_J:
                 parent[find(i)] = find(j)
+        for g in sj:
+            seen[g].append(j)
     cid = np.array([find(i) for i in range(len(S))])
     size = pd.Series(cid).map(pd.Series(cid).value_counts()).values
     return cid, size

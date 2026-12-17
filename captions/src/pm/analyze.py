@@ -1,7 +1,7 @@
 """Tables and figures for the prediction-market caption analysis.
 
 Reads captions/data/pm/{mentions.parquet, colloc/*} and the corpus; writes captions/report/prediction_markets/
-{tables/*.csv, fig*.png}. All rates are per 1,000 captioned wall-clock hours (unique caption minutes / 60), so
+tables/*.csv and working figures to captions/data/pm/figs. All rates are per 1,000 captioned wall-clock hours (unique caption minutes / 60), so
 months with IA outages are normalised by what was actually captioned.
 Usage: python captions/src/pm/analyze.py
 """
@@ -80,8 +80,10 @@ def main():
     ap.add_argument("--corpus", default="captions/data/corpus/cnn_union.parquet")
     ap.add_argument("--pm", default="captions/data/pm")
     ap.add_argument("--out", default="captions/report/prediction_markets")
+    ap.add_argument("--figs", default="captions/data/pm/figs", help="working figures (local, not published)")
     ap.add_argument("--procs", type=int, default=14)
     a = ap.parse_args()
+    os.makedirs(a.figs, exist_ok=True)
     T = f"{a.out}/tables"
     os.makedirs(T, exist_ok=True)
     C = pd.read_parquet(a.corpus, columns=["id", "month", "date", "norm"])
@@ -239,11 +241,11 @@ def main():
     AT.to_csv(f"{T}/associated_term_minutes.csv")
 
     # ---- figures
-    figs(R, PP, CO, KC, K, AT, sets, a.out, a.pm, M)
+    figs(R, PP, CO, KC, K, AT, sets, a.figs, a.pm, M)
 
 
 def figs(R, PP, CO, KC, K, AT, sets, out, pm, M):
-    # Line charts stop at 2026-11: 2026-12 holds only 3 days (values stay in the tables).
+    # Line charts stop at 2026-11: 2026-12 is a partial month (values stay in the tables).
     R = R[R.index <= "2026-11"]
     AT = AT[AT.index <= "2026-11"]
     x = month_ts(R)
@@ -286,7 +288,7 @@ def figs(R, PP, CO, KC, K, AT, sets, out, pm, M):
     az.set_title("Zoom: 2023-01 → 2025-11 (own y-scale)", loc="left", fontsize=9, color=INK)
     az.set_ylabel("per 1,000 h", color=INK, fontsize=9)
     fig.text(0.01, 0.01, "Grey band: IA captions largely lack ad minutes (2023-09-26 → 2024-02-12). Rates use captioned "
-             "hours as denominator (IA outage days lower it). 2026-12 (3 days) omitted from the lines.", fontsize=7,
+             "hours as denominator (IA outage days lower it). 2026-12 (partial) omitted from the lines.", fontsize=7,
              color=INK2)
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(f"{out}/fig1_groups_monthly.png", dpi=150); plt.close(fig)
 
@@ -304,7 +306,7 @@ def figs(R, PP, CO, KC, K, AT, sets, out, pm, M):
         ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%Y"))
     axs[0, 0].legend(frameon=False, fontsize=7)
     fig.supylabel("caption minutes per month (raw count)", fontsize=9, color=INK)
-    fig.text(0.01, 0.005, "2023-01 → 2026-11 (2026-12, 3 days, omitted). Grey band: ad captions missing at IA. "
+    fig.text(0.01, 0.005, "2023-01 → 2026-11 (2026-12, partial, omitted). Grey band: ad captions missing at IA. "
              "Dashed line: 2025-12-02.", fontsize=7, color=INK2)
     fig.tight_layout(rect=(0, 0.02, 1, 1)); fig.savefig(f"{out}/fig2_seeds_monthly.png", dpi=150); plt.close(fig)
 
