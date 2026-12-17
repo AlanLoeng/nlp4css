@@ -166,7 +166,7 @@ function draw(){
  const marks=MARKS.filter(m=>{const d=dayOf(m[0]);return d>=R.d0&&d<=R.d1});
  const xs=[...Array(R.nx).keys()],ys=[...Array(R.ny).keys()],xt=[],xl=[];
  for(let x=0;x<R.nx;x+=Math.max(1,8/R.q))xt.push(x-.5),xl.push(clock(Math.round(x*R.q)));
- const pos=s=>{const d=dayOf(s);return v.step==='week'?(d+D.dow0)/7-R.b0-.5:v.step==='day'?d-R.b0:R.f(d)-R.b0};
+ const pos=s=>{const d=dayOf(s);return v.step==='week'?(d+D.dow0)/7-R.b0-.5:v.step==='day'?d-R.b0-.5:R.f(d)-R.b0-.5};
  const nm=n=>({x:slotOf(n.slot)/R.q|0,y:n.date?R.f(dayOf(n.date))-R.b0:null,t:n.text});
  if(stack){
   gs.forEach(g=>tr.push({type:'bar',name:g.n,x:ys.map(g.R.start),y:g.R.u,marker:{color:g.c,opacity:ys.map(y=>partial&&y===R.ny-1?.5:1),line:{color:'#fff',width:1}},hoverinfo:'text',textposition:'none',text:ys.map(y=>`<b>${g.n}, ${span(v,g.R.start(y))}${partial&&y===R.ny-1?' (incomplete)':''}</b><br>${L}: ${fmt(g.R.u[y])}<br>Raw: ${raw(g.R,y)}`)}));
@@ -191,9 +191,11 @@ function draw(){
   for(let m=a.getUTCFullYear()*12+a.getUTCMonth()+(a.getUTCDate()>1?1:0);;m+=every){const s=`${m/12|0}-${String(m%12+1).padStart(2,'0')}-01`;if(dayOf(s)>R.d1)break;yt.push(pos(s));yl.push(s.slice(0,7))}
   const cm={x:xs,y:ys,z,text,hoverinfo:'text',hoverlabel:hover,colorscale:RAMP,colorbar:{title:{text:L,side:'right'},len:.7,thickness:16}};
   if(v.view==='3d'){
-   tr.push({...cm,type:'surface',cmin:0,cmax:max,lighting:{ambient:1,diffuse:0,specular:0,fresnel:0}});
+   // each cell becomes a flat block spanning its whole slot and date step, so edge cells next to gaps stay visible
+   const e=.02,two=a=>a.flatMap(i=>[i-.5+e,i+.5-e]),dup=a=>a.flatMap(r=>[r,r]),wide=a=>a.map(r=>r.flatMap(c=>[c,c]));
+   tr.push({...cm,x:two(xs),y:two(ys),z:dup(wide(z)),text:dup(wide(text)),type:'surface',cmin:0,cmax:max,lighting:{ambient:1,diffuse:0,specular:0,fresnel:0}});
    const sa=[];
-   marks.forEach(m=>{const j=R.f(dayOf(m[0]))-R.b0;tr.push({type:'scatter3d',mode:'lines',x:xs,y:xs.map(()=>j),z:z[j].map(u=>Math.min(u||0,max)+.012*max),line:{color:INK,width:5,dash:m[2]},hoverinfo:'skip'});sa.push({x:cam===CAMS.time?0:R.nx-1,y:j,z:0,text:m[1],showarrow:true,arrowhead:0,ax:cam===CAMS.time?110:-120,ay:cam===CAMS.time?38:-70,font:FONT,bgcolor:'rgba(255,255,255,.85)'})});
+   marks.forEach(m=>{const j=R.f(dayOf(m[0]))-R.b0;tr.push({type:'scatter3d',mode:'lines',x:two(xs),y:two(xs).map(()=>j),z:z[j].flatMap(u=>[u,u]).map(u=>Math.min(u||0,max)+.012*max),line:{color:INK,width:5,dash:m[2]},hoverinfo:'skip'});sa.push({x:cam===CAMS.time?-.5:R.nx-.5,y:j,z:0,text:m[1],showarrow:true,arrowhead:0,ax:cam===CAMS.time?110:-120,ay:cam===CAMS.time?38:-70,font:FONT,bgcolor:'rgba(255,255,255,.85)'})});
    lay.margin={l:0,r:0,t:0,b:0};
    lay.scene={xaxis:{title:{text:'US Eastern time'},tickvals:xt,ticktext:xl},yaxis:{title:{text:''},tickvals:yt,ticktext:yl},zaxis:{title:{text:''},range:[0,max*1.02]},aspectmode:'manual',aspectratio:{x:1.2,y:1.2,z:.6},camera:cam,annotations:sa}}
   else{
